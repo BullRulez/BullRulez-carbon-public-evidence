@@ -20,3 +20,12 @@ Expected result: 5/5 BASE failures reproduced, 5/5 spec-reference passes, and th
 ## Limits
 
 This is a five-task blind test-authoring demonstration. It does not evaluate hidden GOLD, M1, M2, or M3 implementations; does not demonstrate production fixes or deployment; and does not establish an industry-wide success rate or substantiate a separate “9%” benchmark. Reference implementations are positive controls authored transparently from the visible specifications, not independent ground-truth vendor submissions.
+
+---
+
+## Additional AMX delivery evidence — published 2 December 2026
+
+- [Two-build delivery benchmark: CARBON° Marketplace and Search](builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md) — 8–9 October 2026; Marketplace 50/50; Search 36/36 product tests and 81/81 full-repository CI; commit, CI, container and deployment identifiers; combined recorded windows 5h 56m 36s.
+- [D04 enterprise-controls counting-integrity record](enterprise/D04_COUNTING_INTEGRITY_AND_CLEAN_RUN_2026-10-10.md) — original frozen 88-control vector, the unchanged-test measured-scope correction to 143/148 (96.62%), five unmeasured controls, and separate Owner-reported clean rerun with its primary artifact gap clearly disclosed.
+
+These are bounded historical records. The build note separates Owner-attested continuous-session context from repository/CI timestamps. The D04 note separates the preserved original vector, its arithmetic/classification correction, and the distinct Owner-reported clean execution. Neither publication claims third-party certification, world ranking, customer revenue, or production readiness beyond the specific evidence stated in the respective record.
