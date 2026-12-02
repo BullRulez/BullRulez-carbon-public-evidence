@@ -20,3 +20,8 @@ Expected result: 5/5 BASE failures reproduced, 5/5 spec-reference passes, and th
 ## Limits
 
 This is a five-task blind test-authoring demonstration. It does not evaluate hidden GOLD, M1, M2, or M3 implementations; does not demonstrate production fixes or deployment; and does not establish an industry-wide success rate or substantiate a separate “9%” benchmark. Reference implementations are positive controls authored transparently from the visible specifications, not independent ground-truth vendor submissions.
+
+
+## Argon / Blue State owner directive — 2 December 2026
+
+- [Argon Blue State owner directive and evidence hash manifest](argon/2026-12-02/BLUE_STATE_OWNER_DIRECTIVE_AND_ARGON_EVIDENCE.md)
