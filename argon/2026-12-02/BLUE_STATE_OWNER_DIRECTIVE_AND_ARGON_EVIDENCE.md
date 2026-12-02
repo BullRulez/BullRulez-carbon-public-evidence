@@ -12,7 +12,7 @@ This file publishes the provenance commitments and Blue State state hashes for t
 |---|---:|---|
 | Original Argon deposition, `ai_studio_code (16).txt` | 170,285 bytes | `7ab7725952fbe89876e46b38698502733a05d06a4ff7f8e50fbeb5a20463ca57` |
 | Argon implementation blueprint attachment | 23,770 bytes | Notion attachment ID `4128f8b5-6cd7-8132-8716-00b29db3dad1`; retained as an additive source attachment |
-| Owner-directed Blue State record | — | SHA-256 `6aa62f81883784284af270f27facc901e03f247aa4fd1f1d8a1905af7b567307` |
+| Owner-directed Blue State record | — | SHA-256 `325dded0f9d070e5694bef153a493e68d9067a38fa69539d2d8c65a6711f05e4` |
 | Owner directive payload | — | SHA-256 `96f81d89438ba27a3795f381ff39212259d4aacf004c3d5e3e3155f3f9dba558` |
 | Registry V1.6 integrity snapshot | — | SHA-256 `f3cce20bdad011b508136205764b8255260c6937578e1130567a2fbe32acd541` |
 | Existing mandate role/digest root | — | SHA-256 `7ddf5499e449ff1c2342a2cef0274b4a27d99bed1461440866ed3f5b61b478db` |
@@ -49,3 +49,16 @@ This is a public commitment to the source hash and to the direct Blue State disp
 ## Source custody
 
 The full Argon source material and private Blue State implementation record remain in their controlled source locations. This public manifest intentionally contains hashes, commit identifiers and scope metadata only.
+
+
+## Existing Flight prompt propagation — 2 December 2026
+
+The Owner directive and exclusive domain scopes were prepended to the three existing automation prompts. Existing task IDs, schedules, enablement and run history were preserved. No new task, queue or schedule was created, and no run was triggered by the prompt updates.
+
+| Flight | Existing task ID | Scope | Enabled | Saved daily time (SAST) | next_run_time |
+|---|---|---|---|---|---|
+| 1 | `6ad84ccda5808191bdb64057151ab45b` | T-MED only | true | 08:00 | 2026-12-02 08:00 +02:00 |
+| 2 | `6ad84ce85840819187519b2cd4d80486` | T-GOV only | true | 16:00 | 2026-12-02 16:00 +02:00 |
+| 3 | `6ad84ceaa4408191a31ab93814199644` | T-COD only | true | 00:00 | 2026-12-03 00:00 +02:00 |
+
+The prompt readback confirms the Owner supersession directive is first and Root/Master approval gates are explicitly removed. Latest recorded runs remain dated 1 December 2026; this is configuration propagation, not a new execution receipt.
