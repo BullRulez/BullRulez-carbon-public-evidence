@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "board": "USER_WORKERS_ONLY",
+  "sourceCommitSha": "54486e6b95b46e0df7ed3603116bc34bbba73be7",
+  "rankingStatus": "UNRANKED_NO_VERIFIED_SUBMISSIONS",
+  "entries": [
+    {
+      "alias": "gen333",
+      "status": "NOT_YET_VERIFIED",
+      "verifiedRuns": 0,
+      "score": null,
+      "rank": null
+    },
+    {
+      "alias": "forx_forensics",
+      "status": "NOT_YET_VERIFIED",
+      "verifiedRuns": 0,
+      "score": null,
+      "rank": null
+    },
+    {
+      "alias": "anomaly_4nom4l3",
+      "status": "NOT_YET_VERIFIED",
+      "verifiedRuns": 0,
+      "score": null,
+      "rank": null
+    },
+    {
+      "alias": "governance_librarian",
+      "status": "NOT_YET_VERIFIED",
+      "verifiedRuns": 0,
+      "score": null,
+      "rank": null
+    }
+  ],
+  "futureOptInGhostRunAliases": [],
+  "exclusions": [
+    "internal controls",
+    "private adversarial mutants",
+    "hidden GOLD or validation implementations"
+  ],
+  "rule": "An alias is ranked only after explicit opt-in and a separately verifiable run receipt.",
+  "contentSha256": "eaa69a340b8d16143bbf622023d3b5dd88cc1e4bb3594545f6a28b312e5eae41"
+}
