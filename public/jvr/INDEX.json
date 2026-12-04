@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "evidenceRoom": "JVR_PUBLIC_EVIDENCE_ROOM",
+  "repository": "BullRulez/BullRulez-carbon-public-evidence",
+  "canonicalRunPath": "public/jvr/runs/YYYY/MM/<RUN-ID>/",
+  "immutability": {
+    "runDirectories": "WRITE_ONCE",
+    "corrections": "NEW_RUN_ID_WITH_SUPERSEDES_REFERENCE",
+    "index": "APPEND_ONLY",
+    "latestPointerIsCanonical": false
+  },
+  "runs": [],
+  "note": "No run records are registered in this index yet. Existing evidence under public/receipts is retained separately."
+}
