@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "CARBON_PUBLIC_JVR_VERIFICATION_RECEIPT",
+  "source": {
+    "repository": "BullRulez/BullRulez-carbon-public-evidence",
+    "commitSha": "afc72993b10984686e6bba9e41620c86f532ba61",
+    "runtime": "v22.14.0"
+  },
+  "verifier": {
+    "isolatedProcessesPerCase": true,
+    "caseCount": 10,
+    "taskCount": 5,
+    "suiteSha256": "5943052940a1f57ea85d39dd1b7a46fa8c987e7b35f92e5eca4705fa2a19214b",
+    "suiteFileSha256": "0672482cff1fed9ec9b4fc321c565a7347057e73f542c6d550af1e17757271f3",
+    "referenceImplementationsFileSha256": "64db66029923ae95f9ed800681fdadf682b6e2b32b2a756e5195f14897e2cf4f",
+    "childRunnerFileSha256": "f74d094d88b647aa24105c9300542d5062a2877455e457d688f8dbb96154d9d3",
+    "orchestratorFileSha256": "0ad4a055eefb5c2d629a6ca29c142acaa4298a1f2544b141ea9a6789c9b7a4b2"
+  },
+  "results": [
+    {
+      "suite": "B1_WEBHOOK_REPLAY_GUARD",
+      "base": "EXPECTED_ASSERTION_FAILURE",
+      "reference": "PASS",
+      "isolation": "separate-fresh-node-processes"
+    },
+    {
+      "suite": "B2_SLIDING_WINDOW_RATE_LIMITER",
+      "base": "EXPECTED_ASSERTION_FAILURE",
+      "reference": "PASS",
+      "isolation": "separate-fresh-node-processes"
+    },
+    {
+      "suite": "B3_SEAT_LOCK_EXPIRY_MANAGER",
+      "base": "EXPECTED_ASSERTION_FAILURE",
+      "reference": "PASS",
+      "isolation": "separate-fresh-node-processes"
+    },
+    {
+      "suite": "B4_RBAC_SHARE_LINK_RESOLVER",
+      "base": "EXPECTED_ASSERTION_FAILURE",
+      "reference": "PASS",
+      "isolation": "separate-fresh-node-processes"
+    },
+    {
+      "suite": "B5_IDEMPOTENT_STATE_MACHINE",
+      "base": "EXPECTED_ASSERTION_FAILURE",
+      "reference": "PASS",
+      "isolation": "separate-fresh-node-processes"
+    }
+  ],
+  "summary": {
+    "expectedBaseFailures": 5,
+    "referencePasses": 5,
+    "totalSuites": 5,
+    "status": "PASS"
+  },
+  "userWorkerLeaderboard": {
+    "path": "public/leaderboard/user-workers-only.json",
+    "sha256": "d27de27e0513533d1e56bf53092f966009026565f0ad3ea0113d1a0b797c8505",
+    "rankingStatus": "UNRANKED_NO_VERIFIED_SUBMISSIONS"
+  },
+  "limitations": [
+    "Tests only the supplied BASE fixtures and the included visible-specification reference implementations.",
+    "Does not evaluate hidden GOLD, M1, M2, or M3 candidates.",
+    "Does not prove a production repair, deployment, customer outcome, or revenue.",
+    "Does not establish an industry-wide success rate."
+  ],
+  "receiptSha256": "f4bcd990b0145a91f6c6d6c1653bf6090e58cb87945f64a31e595cd8a5c91df6"
+}
