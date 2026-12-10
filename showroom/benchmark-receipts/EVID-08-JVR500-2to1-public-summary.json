@@ -1,0 +1,74 @@
+{
+  "recordType": "CARBON_PUBLIC_SAFE_BENCHMARK_RECEIPT_SUMMARY",
+  "recordVersion": "1.0",
+  "visibility": "PUBLIC_SAFE_REDACTED_DERIVATIVE",
+  "sourceReceiptPath": "outbox/evidence/jvr500-2to1-1000-receipt.json",
+  "sourceDocument": "JVR-500 VERBATIM TEST SUITE & EXECUTION HARNESS (user-supplied attachment, 10 December 2026)",
+  "sourceReceiptSchemaVersion": "carbon-jvr500-2to1-v1",
+  "executedAtIso": "2026-12-10T14:06:45.311Z",
+  "corpusCases": 500,
+  "corpusSha256": "1fea8b6c3a9f3b6ae9daba193d7eb2eb036b0bd558bad083c88c10e66ac6a2b7",
+  "ensemble": {
+    "ratio": "2:1",
+    "totalTestExecutions": 1000,
+    "expectedTestExecutions": 1000,
+    "totalElapsedMs": 227.92,
+    "goldTotal": 25,
+    "goldPassedUnanimous": 25,
+    "goldPassRatePct": 100,
+    "goldFailures": [],
+    "mutantTotal": 475,
+    "combinedMutantsKilled": 442,
+    "combinedKillRatePct": 93.05,
+    "killedByBoth": 351,
+    "survivedBothCount": 33,
+    "bestSingleEvaluatorKilled": 429,
+    "ensembleLiftMutants": 13,
+    "ensembleLiftPct": 2.74
+  },
+  "benchmarkBreakdown": [
+    {
+      "benchmark": "Webhook replay guard",
+      "goldTotal": 5,
+      "goldPassedUnanimous": 5,
+      "mutantTotal": 95,
+      "combinedKilled": 88,
+      "combinedKillRatePct": 92.63
+    },
+    {
+      "benchmark": "Sliding-window rate limiter",
+      "goldTotal": 5,
+      "goldPassedUnanimous": 5,
+      "mutantTotal": 95,
+      "combinedKilled": 93,
+      "combinedKillRatePct": 97.89
+    },
+    {
+      "benchmark": "Seat-lock expiry manager",
+      "goldTotal": 5,
+      "goldPassedUnanimous": 5,
+      "mutantTotal": 95,
+      "combinedKilled": 93,
+      "combinedKillRatePct": 97.89
+    },
+    {
+      "benchmark": "RBAC share-link resolver",
+      "goldTotal": 5,
+      "goldPassedUnanimous": 5,
+      "mutantTotal": 95,
+      "combinedKilled": 75,
+      "combinedKillRatePct": 78.95
+    },
+    {
+      "benchmark": "Idempotent state machine",
+      "goldTotal": 5,
+      "goldPassedUnanimous": 5,
+      "mutantTotal": 95,
+      "combinedKilled": 93,
+      "combinedKillRatePct": 97.89
+    }
+  ],
+  "sourceEnvelopeSha256": "7052940dba6f36da4c9aea778cb2ccaf09fe754240daa01964315fdb8d2602f9",
+  "envelopeHashStatus": "Reported in the supplied source receipt. This public-safe derivative does not recompute the envelope hash because the original receipt bytes were embedded in a text document rather than provided as a separate receipt file.",
+  "redaction": "Worker identifiers, specialist lanes, internal orchestration metadata, escaped mutant identifiers, and test source are intentionally omitted."
+}
