@@ -4,11 +4,12 @@ This repository holds detached, public-safe evidence summaries and reproducibili
 
 ## CARBON° Evidence Showroom — 10 December 2026
 
-- [Live CARBON° Public Evidence Dossier](showroom/CARBON_PUBLIC_EVIDENCE_DOSSIER_2026-12-10.md) — captured from the live machine-readable dossier endpoint; preserves all seven claim records and canonical SHA-256 digests, including the explicit first-party scope limitation on the 930-assertion headline.
+- [Live CARBON° Public Evidence Dossier](showroom/CARBON_PUBLIC_EVIDENCE_DOSSIER_2026-12-10.md) — captured from the live machine-readable dossier endpoint; preserves all seven V2.2 claim records and canonical SHA-256 digests, including the explicit first-party scope limitation on the 930-assertion headline.
+- [EVID-08 Black-Box JVR Receipt Access Record](showroom/EVID-08_BLACK_BOX_JVR_RECEIPT_ACCESS.md) — retrieval guide for the owner-reported V2.3 2:1 and 3:1 results. It records the reported figures and the exact source route, while identifying the primary receipt JSON and digest capture still outstanding.
 - [Showroom index](showroom/README.md)
 - Live source: https://carbon.amillimatrix.com/api/carbon/evidence/dossier
 
-The 930-assertion headline is defined by the live dossier as 880/880 first-party D04 negative-control matrix assertions plus 50/50 Marketplace and perimeter CI checks. It is not an external run on the 619-task SWE-PatchTest dataset. The dossier also labels the $100,000 DS-0188 figure as an active valuation inquiry, not settled revenue. The separate 500-case / 1,000-evaluation / 93.05% benchmark is not contained in this dossier capture or the separate 10-case public JVR receipt.
+The 930-assertion headline is defined by the captured V2.2 dossier as 880/880 first-party D04 negative-control matrix assertions plus 50/50 Marketplace and perimeter CI checks. It is not an external run on the 619-task SWE-PatchTest dataset. The dossier also labels the $100,000 DS-0188 figure as an active valuation inquiry, not settled revenue. The distinct 2:1 and 3:1 black-box JVR results are recorded as owner-reported in the EVID-08 access record; their primary V2.3 receipts and hashes must be captured before presenting them as independently checked public evidence.
 
 ## JVR blind-suite evidence — 25 November 2026
 
