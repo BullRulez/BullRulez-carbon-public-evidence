@@ -7,9 +7,9 @@
 
 ## Result
 
-<badge>PASS — supplied test suites / reference smoke run</badge>
+**PASS — supplied test suites / reference smoke run**
 
-All three supplied test-suite modules were executed against a separately written set of five reference implementations matching the five module specifications in the supplied document.
+All three supplied test-suite variants were executed against a separately written set of five reference implementations matching the five module specifications in the supplied document.
 
 | Check | Result |
 |---|---:|
@@ -36,7 +36,7 @@ The supplied document includes a complete JSON block labelled as the 2:1 executi
 - Reported elapsed time is 227.92 ms.
 - The receipt's `corpusSha256` equals the corpus digest printed in the attachment header.
 
-**Digest limitation:** The document also prints envelope digest `7052940dba6f36da4c9aea778cb2ccaf09fe754240daa01964315fdb8d2602f9`. That value is present consistently in the attachment header and receipt JSON. It was not independently recomputed here: the standalone original receipt file bytes and the precise envelope serialization/hash procedure were not supplied. The full corpus is also absent, so its corpus digest cannot be recomputed.
+**Digest limitation:** The document prints envelope digest `7052940dba6f36da4c9aea778cb2ccaf09fe754240daa01964315fdb8d2602f9` in both the header and receipt JSON. That value was not independently recomputed here: the standalone original receipt file bytes and the precise envelope serialization/hash procedure were not supplied. The full corpus is also absent, so its corpus digest cannot be recomputed.
 
 ## 3:1 result checks
 
@@ -48,7 +48,7 @@ Arithmetic checks:
 - 475 − 457 = 18 mutant cases not caught by the reported ensemble.
 - The third individual test stream is reported as 360/475 = 75.79%.
 
-**Receipt limitation:** The attachment contains the 3:1 envelope digest `b0c954434565a1a6fcbb724d86996722d543a1f7a3e6091848e3dc253c11653c`, but it does not contain the complete 3:1 receipt JSON. The envelope digest and result are therefore recorded as source-reported values, not independently recomputed receipt contents.
+**Receipt limitation:** The attachment contains the 3:1 envelope digest `b0c954434565a1a6fcbb724d86996722d543a1f7a3e6091848e3dc253c11653c`, but it does not contain the complete 3:1 receipt JSON. The envelope digest and result are therefore source-reported values, not independently recomputed receipt contents.
 
 ## What was not run
 
@@ -71,4 +71,4 @@ The public summary records retain aggregate results and receipt hashes only. Int
 - [3:1 public-safe receipt index](benchmark-receipts/EVID-08-JVR500-3to1-receipt-index.json)
 - [EVID-08 receipt access record](EVID-08_BLACK_BOX_JVR_RECEIPT_ACCESS.md)
 
-A future full reproduction should preserve the original corpus bytes, exact target set, runner version/environment, raw receipts, and explicit digest serialization rule. The 3:1 receipt JSON should be added unmodified once available.
+A future full reproduction should preserve the original corpus bytes, exact target set, runner version/environment, raw receipts, and explicit digest serialization rule. The 3:1 receipt JSON should be added when available.
