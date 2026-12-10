@@ -2,6 +2,14 @@
 
 This repository holds detached, public-safe evidence summaries and reproducibility references. Private implementation source, credentials, customer information and internal prompts are not mirrored here. Every claim is bounded by the artifact and verification scope stated in its record.
 
+## CARBON° Evidence Showroom — 10 December 2026
+
+- [Live CARBON° Public Evidence Dossier](showroom/CARBON_PUBLIC_EVIDENCE_DOSSIER_2026-12-10.md) — captured from the live machine-readable dossier endpoint; preserves all seven claim records and canonical SHA-256 digests, including the explicit first-party scope limitation on the 930-assertion headline.
+- [Showroom index](showroom/README.md)
+- Live source: https://carbon.amillimatrix.com/api/carbon/evidence/dossier
+
+The 930-assertion headline is defined by the live dossier as 880/880 first-party D04 negative-control matrix assertions plus 50/50 Marketplace and perimeter CI checks. It is not an external run on the 619-task SWE-PatchTest dataset. The dossier also labels the $100,000 DS-0188 figure as an active valuation inquiry, not settled revenue. The separate 500-case / 1,000-evaluation / 93.05% benchmark is not contained in this dossier capture or the separate 10-case public JVR receipt.
+
 ## JVR blind-suite evidence — 25 November 2026
 
 ### Published artifacts
