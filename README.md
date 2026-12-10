@@ -4,12 +4,13 @@ This repository holds detached, public-safe evidence summaries and reproducibili
 
 ## CARBON° Evidence Showroom — 10 December 2026
 
-- [Live CARBON° Public Evidence Dossier](showroom/CARBON_PUBLIC_EVIDENCE_DOSSIER_2026-12-10.md) — captured from the live machine-readable dossier endpoint; preserves all seven V2.2 claim records and canonical SHA-256 digests, including the explicit first-party scope limitation on the 930-assertion headline.
-- [EVID-08 Black-Box JVR Receipt Access Record](showroom/EVID-08_BLACK_BOX_JVR_RECEIPT_ACCESS.md) — retrieval guide for the owner-reported V2.3 2:1 and 3:1 results. It records the reported figures and the exact source route, while identifying the primary receipt JSON and digest capture still outstanding.
+- [Live CARBON° Public Evidence Dossier](showroom/CARBON_PUBLIC_EVIDENCE_DOSSIER_2026-12-10.md) — captured from the live V2.2 dossier endpoint; preserves seven claim records, canonical digests, and stated scope limits.
+- [EVID-08 Black-Box JVR Receipt Access Record](showroom/EVID-08_BLACK_BOX_JVR_RECEIPT_ACCESS.md) — reported 2:1 and 3:1 results, retrieval routes, and evidence gaps.
+- [EVID-08 Test and Receipt Validation Record](showroom/EVID-08_VALIDATION_2026-12-10.md) — 15/15 smoke checks pass against spec reference implementations; 2:1 receipt arithmetic and structure checks pass; full JVR-500 rerun not performed.
 - [Showroom index](showroom/README.md)
 - Live source: https://carbon.amillimatrix.com/api/carbon/evidence/dossier
 
-The 930-assertion headline is defined by the captured V2.2 dossier as 880/880 first-party D04 negative-control matrix assertions plus 50/50 Marketplace and perimeter CI checks. It is not an external run on the 619-task SWE-PatchTest dataset. The dossier also labels the $100,000 DS-0188 figure as an active valuation inquiry, not settled revenue. The distinct 2:1 and 3:1 black-box JVR results are recorded as owner-reported in the EVID-08 access record; their primary V2.3 receipts and hashes must be captured before presenting them as independently checked public evidence.
+The 930-assertion headline is scoped by the captured V2.2 dossier as 880/880 first-party D04 negative-control matrix assertions plus 50/50 Marketplace and perimeter CI checks. It is not an external run on the 619-task SWE-PatchTest dataset. The dossier labels the $100,000 DS-0188 figure as an active valuation inquiry, not settled revenue. The JVR-500 2:1 and 3:1 benchmark figures are preserved in public-safe aggregate summaries with their primary-artifact limitations disclosed.
 
 ## JVR blind-suite evidence — 25 November 2026
 
