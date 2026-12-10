@@ -2,8 +2,7 @@
   "recordType": "CARBON_PUBLIC_SAFE_BENCHMARK_RECEIPT_SUMMARY",
   "recordVersion": "1.0",
   "visibility": "PUBLIC_SAFE_REDACTED_DERIVATIVE",
-  "sourceReceiptPath": "outbox/evidence/jvr500-2to1-1000-receipt.json",
-  "sourceDocument": "JVR-500 VERBATIM TEST SUITE & EXECUTION HARNESS (user-supplied attachment, 10 December 2026)",
+  "sourceDocument": "JVR-500 Verbatim Test Suite & Execution Harness (owner-supplied attachment, 10 December 2026)",
   "sourceReceiptSchemaVersion": "carbon-jvr500-2to1-v1",
   "executedAtIso": "2026-12-10T14:06:45.311Z",
   "corpusCases": 500,
@@ -22,6 +21,7 @@
     "combinedKillRatePct": 93.05,
     "killedByBoth": 351,
     "survivedBothCount": 33,
+    "uniqueCaughtAcrossEvaluators": 91,
     "bestSingleEvaluatorKilled": 429,
     "ensembleLiftMutants": 13,
     "ensembleLiftPct": 2.74
@@ -69,6 +69,7 @@
     }
   ],
   "sourceEnvelopeSha256": "7052940dba6f36da4c9aea778cb2ccaf09fe754240daa01964315fdb8d2602f9",
-  "envelopeHashStatus": "Reported in the supplied source receipt. This public-safe derivative does not recompute the envelope hash because the original receipt bytes were embedded in a text document rather than provided as a separate receipt file.",
-  "redaction": "Worker identifiers, specialist lanes, internal orchestration metadata, escaped mutant identifiers, and test source are intentionally omitted."
+  "envelopeHashStatus": "The digest appears in both the supplied attachment header and embedded receipt JSON; it has not been independently recomputed because the original receipt file bytes and the exact envelope serialization/hash procedure were not supplied.",
+  "corpusHashStatus": "The digest appears in the supplied attachment header and embedded receipt JSON; the actual frozen corpus bytes were not supplied, so it has not been recomputed.",
+  "redaction": "Aggregate metrics only. Internal evaluator identifiers, specialist labels, orchestration details, escaped mutant identifiers, and test source are omitted."
 }
