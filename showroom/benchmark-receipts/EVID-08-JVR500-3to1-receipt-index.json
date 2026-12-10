@@ -1,0 +1,31 @@
+{
+  "recordType": "CARBON_PUBLIC_SAFE_BENCHMARK_RECEIPT_INDEX",
+  "recordVersion": "1.0",
+  "visibility": "PUBLIC_SAFE_METADATA_ONLY",
+  "sourceDocument": "JVR-500 VERBATIM TEST SUITE & EXECUTION HARNESS (user-supplied attachment, 10 December 2026)",
+  "primaryReceiptStatus": "FULL_3_TO_1_RECEIPT_BODY_NOT_INCLUDED_IN_SOURCE_ATTACHMENT",
+  "corpusCases": 500,
+  "corpusSha256": "1fea8b6c3a9f3b6ae9daba193d7eb2eb036b0bd558bad083c88c10e66ac6a2b7",
+  "ensemble": {
+    "ratio": "3:1",
+    "goldTotal": 25,
+    "goldPassed": 25,
+    "goldPassRatePct": 100,
+    "mutantTotal": 475,
+    "combinedMutantsKilled": 457,
+    "combinedKillRatePct": 96.21,
+    "additionalUniqueDetectionsBeyondThe2To1Result": 15
+  },
+  "thirdEvaluationStream": {
+    "goldTotal": 25,
+    "goldPassed": 25,
+    "mutantTotal": 475,
+    "individualMutantsKilled": 360,
+    "individualKillRatePct": 75.79,
+    "additionalUniqueDetectionsInEnsemble": 15
+  },
+  "sourceEnvelopeSha256": "b0c954434565a1a6fcbb724d86996722d543a1f7a3e6091848e3dc253c11653c",
+  "envelopeHashStatus": "Reported in the supplied source document; full source 3:1 receipt JSON was not included, so this hash has not been independently recomputed.",
+  "redaction": "Evaluator identity, internal worker codenames, specialist lanes, internal orchestration metadata, escaped mutant identifiers, and test source are intentionally omitted.",
+  "retrievalRequirement": "Add the exact original 3:1 receipt JSON when available; recompute and compare corpusSha256 and envelopeSha256 according to the receipt's documented byte-serialization rule."
+}
