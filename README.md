@@ -2,6 +2,12 @@
 
 This repository holds detached, public-safe evidence summaries and reproducibility references. Private implementation source, credentials, customer information and internal prompts are not mirrored here. Every claim is bounded by the artifact and verification scope stated in its record.
 
+## Synthetic checkout-to-confirmation demo — 12 December 2026
+
+- [Checkout-to-Confirmation Confidence Preview](demos/checkout-confidence-preview/README.md) — eight synthetic checks for webhook signatures, duplicate-event idempotency, tenant isolation, payment-state transitions and amount/currency consistency.
+- Verification record: seeded fixture 4/8 passed with four expected detections; corrected reference 8/8 passed. No payment provider, customer data, credentials, network, charge, refund or settlement was used.
+- **Limits:** this is a local in-memory reference demo, not a production integration, processor certification, customer audit or evidence that any named business has these defects. The source is intentionally narrow and contains no AMX private engine or hidden benchmark material.
+
 ## CARBON° Evidence Showroom — 10 December 2026
 
 - [Live CARBON° Public Evidence Dossier](showroom/CARBON_PUBLIC_EVIDENCE_DOSSIER_2026-12-10.md) — captured from the live V2.2 dossier endpoint; preserves seven claim records, canonical digests, and stated scope limits.

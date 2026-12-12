@@ -1,0 +1,31 @@
+CARBON° CHECKOUT-TO-CONFIRMATION CONFIDENCE PREVIEW — LOCAL VERIFICATION
+Date: 2026-12-12
+Runtime: Node.js 22.16.0
+Command: npm test
+Exit code: 0
+
+DELIBERATELY-SEEDED: 4/8 passed; 4 failed
+FAIL PAY-01 [signature] — forged webhook signature accepted by seeded fixture
+FAIL PAY-02 [idempotency] — duplicate delivery is not replayed safely by seeded fixture
+FAIL PAY-03 [idempotency] — changed payload is not bound to the original event ID by seeded fixture
+FAIL PAY-04 [tenant-isolation] — cross-tenant event is not rejected by seeded fixture
+PASS PAY-05 [state] — early capture rejected
+PASS PAY-06 [state] — early settlement rejected
+PASS PAY-07 [amount-currency] — amount/currency mismatch rejected
+PASS PAY-08 [state] — normal state-sequence control passes
+
+CORRECTED-REFERENCE: 8/8 passed; 0 failed
+PASS PAY-01 [signature]
+PASS PAY-02 [idempotency]
+PASS PAY-03 [idempotency]
+PASS PAY-04 [tenant-isolation]
+PASS PAY-05 [state]
+PASS PAY-06 [state]
+PASS PAY-07 [amount-currency]
+PASS PAY-08 [state]
+
+VERIFICATION: PASS
+SEEDED_DEFECT_GROUPS: idempotency, signature, tenant-isolation
+CORRECTED_REFERENCE: 8/8
+
+Scope: in-memory synthetic reference fixture only. No provider, network, customer, credentials, real transaction, charge, refund, invoice or settlement was involved. This is not production integration, certification or a customer finding.
