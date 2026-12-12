@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "board": "USER_WORKERS_ONLY",
-  "sourceCommitSha": "7176aae08ebaa621fa410ad47183583515fdeb71",
+  "sourceCommitSha": "430967198d5b938db8724601c1e5b5133e4fb5b9",
   "rankingStatus": "UNRANKED_NO_VERIFIED_SUBMISSIONS",
   "entries": [
     {
@@ -40,5 +40,5 @@
     "hidden GOLD or validation implementations"
   ],
   "rule": "An alias is ranked only after explicit opt-in and a separately verifiable run receipt.",
-  "contentSha256": "82a0e33110845c71cb3c1c1881172a763b7a22aff9687d55ee20a58ab4484b49"
+  "contentSha256": "6bbbbc3e32dbaacdbdc81a4b704ae0adad3ae934ef1f846b5b285e3ed6c36769"
 }
