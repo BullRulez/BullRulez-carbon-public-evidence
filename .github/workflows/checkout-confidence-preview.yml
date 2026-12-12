@@ -1,0 +1,35 @@
+name: Checkout Confidence Preview — Synthetic Regression CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "demos/checkout-confidence-preview/**"
+      - ".github/workflows/checkout-confidence-preview.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "demos/checkout-confidence-preview/**"
+      - ".github/workflows/checkout-confidence-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-preview:
+    name: Verify synthetic checkout preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout public-safe demo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.14.0"
+      - name: Run synthetic regression suite
+        working-directory: demos/checkout-confidence-preview
+        run: npm test
