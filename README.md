@@ -39,7 +39,8 @@ Expected result: 5/5 BASE failures reproduced, 5/5 spec-reference passes, and th
 
 ## CARBON° product-build evidence — 8–9 October 2026
 
-- [Two-build delivery benchmark: Marketplace and Search](builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md) — Marketplace 50/50; Search 36/36 Search-specific tests and 81/81 full-repository CI; exact commit, CI, runtime/container and deployment identifiers; combined recorded windows 5h 56m 36s.
+- [Two-build delivery benchmark: Marketplace and Search](builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md) — original historical acceptance and delivery record.
+- [12 December source/readiness reconciliation](builds/2026-12-12_CARBON_MARKETPLACE_SEARCH_SOURCE_RECONCILIATION.md) — distinguishes the Marketplace 50/50 milestone from its current open branch, and the Search 36/36 + 81/81 build from its later exact-commit promotion and still-open convergence work.
 
 ## D04 enterprise-controls evidence — 10 October 2026
 
