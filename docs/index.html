@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARBON° EXHIBITION — Verify One Hash &amp; Inspect the Wall of IP</title>
+  <meta
+    name="description"
+    content="CARBON° by AMiLLiMATRiX Public Evidence Exhibition. Resolve any SHA-256 hash into its formatted proof output alongside raw GitHub files and walk through the Wall of IP."
+  />
+  <style>
+    html, html[data-theme="obsidian"] {
+      --bg: #050505;
+      --surface: #080a0f;
+      --card: #0c0f16;
+      --card-elevated: #111622;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --fg: #f4f3ef;
+      --muted: #98a0ad;
+      --placeholder: #646c7a;
+      --gold: #d4af37;
+      --gold-fg: #07080b;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --gold-line: rgba(212, 175, 55, 0.42);
+      --link: #e7cb72;
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #dc2626;
+      --err-soft: rgba(220, 38, 38, 0.12);
+      color-scheme: dark;
+    }
+
+    html[data-theme="alabaster"] {
+      --bg: #f6f5f1;
+      --surface: #edeae2;
+      --card: #ffffff;
+      --card-elevated: #faf9f5;
+      --border: rgba(12, 16, 24, 0.14);
+      --border-subtle: rgba(12, 16, 24, 0.07);
+      --fg: #0c1018;
+      --muted: #525d70;
+      --placeholder: #6b7280;
+      --gold: #8c6a12;
+      --gold-fg: #ffffff;
+      --gold-soft: rgba(140, 106, 18, 0.10);
+      --gold-line: rgba(140, 106, 18, 0.42);
+      --link: #8c6a12;
+      --ok: #047857;
+      --ok-soft: rgba(4, 120, 87, 0.10);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.10);
+      --err: #b91c1c;
+      --err-soft: rgba(185, 28, 28, 0.10);
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { margin: 0; letter-spacing: -0.025em; }
+    p { margin: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .num { font-variant-numeric: tabular-nums; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .panel {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0) 88px), var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .row-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .divider {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 14px;
+    }
+    .meta-line {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.16s ease, opacity 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+    }
+    .btn:hover {
+      border-color: var(--gold-line);
+      transform: translateY(-1px);
+    }
+    .btn.gold {
+      background-color: var(--gold);
+      border-color: transparent;
+      color: var(--gold-fg);
+      font-weight: 700;
+    }
+    .btn.gold:hover { opacity: 0.92; }
+    .btn.sm { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+    .btn.active-filter {
+      border-color: var(--gold-line);
+      background-color: var(--gold-soft);
+      color: var(--link);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--muted);
+    }
+    .status-chip.ok { border-color: rgba(16, 185, 129, 0.35); background-color: var(--ok-soft); color: var(--ok); }
+    .status-chip.warn { border-color: rgba(217, 119, 6, 0.38); background-color: var(--warn-soft); color: var(--warn); }
+    .status-chip.gold { border-color: var(--gold-line); background-color: var(--gold-soft); color: var(--link); }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--gold-line);
+      background-color: var(--gold-soft);
+      color: var(--link);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Resolver Input */
+    .resolver-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .resolver-input {
+      flex: 1 1 280px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--fg);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .resolver-input:focus { border-color: var(--gold); }
+    .resolver-input::placeholder { color: var(--placeholder); }
+
+    .sample-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .sample-chip:hover, .sample-chip.is-current {
+      border-color: var(--gold-line);
+      background-color: var(--gold-soft);
+      color: var(--link);
+    }
+
+    /* Spotlight Dual-Pane ("The Tasteful Other Side") */
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+    }
+    .pane-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ev-table {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--card);
+      overflow: hidden;
+    }
+    .ev-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+      gap: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .ev-row:first-child { border-top: none; }
+    @media (max-width: 600px) {
+      .ev-row { grid-template-columns: 1fr; gap: 3px; }
+    }
+    .hash-box {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--card);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hash-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .hash-row.matched {
+      border: 1px solid var(--gold-line);
+      background-color: var(--gold-soft);
+    }
+    .scope-note {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--card);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .cmd-box {
+      border: 1px solid var(--border);
+      background-color: var(--card);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      word-break: break-all;
+      color: var(--fg);
+    }
+
+    /* Wall of IP Grids */
+    .accolades-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 920px) { .accolades-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .accolades-grid { grid-template-columns: 1fr; } }
+
+    .accolade-tile {
+      text-align: left;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--fg);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+    }
+    .accolade-tile:hover, .accolade-tile.is-active {
+      border-color: var(--gold-line);
+      background-color: var(--card-elevated);
+      transform: translateY(-1px);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 960px) { .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 540px) { .pillars-grid { grid-template-columns: 1fr; } }
+    .pillar-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) { .ledger-grid { grid-template-columns: 1fr; } }
+    .ledger-card {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.16s ease;
+    }
+    .ledger-card.is-selected {
+      border-color: var(--gold-line);
+    }
+
+    .hidden { display: none !important; }
+    .break-all { word-break: break-all; }
+    .break-word { word-break: break-word; }
+    .muted { color: var(--muted); }
+    .gold-text { color: var(--link); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Exhibition Header Bar -->
+    <nav aria-label="Exhibition Navigation" class="panel topbar">
+      <div class="brand-lockup">
+        <span class="brand-mark mono">C°</span>
+        <div>
+          <div class="mono" style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:var(--link);">
+            CARBON° EXHIBITION · PUBLIC EVIDENCE ARCHIVE
+          </div>
+          <div class="meta-line">AMiLLiMATRiX Sovereign Proof Ledger · Instant Hash-to-Proof Surface</div>
+        </div>
+      </div>
+      <div class="row-start mono">
+        <button id="theme-btn" type="button" class="btn sm">Polarity: OBSIDIAN</button>
+        <a class="btn sm" href="https://github.com/BullRulez/BullRulez-carbon-public-evidence" target="_blank" rel="noopener noreferrer">Raw GitHub Archive ↗</a>
+        <a class="btn sm" href="https://amillimatrix.com/api/carbon/evidence/dossier" target="_blank" rel="noopener noreferrer">Live Dossier JSON ↗</a>
+        <a class="btn sm gold" href="https://amillimatrix.com/#mandates" target="_blank" rel="noopener noreferrer">AMiLLiMATRiX Storefront →</a>
+      </div>
+    </nav>
+
+    <!-- Hero & Instant Single-Hash Resolver -->
+    <header class="panel">
+      <div class="row">
+        <div style="max-width:740px;">
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.08em;">
+            THE TASTEFUL OTHER SIDE + WALL OF IP · ZERO LOGIN WALL
+          </div>
+          <h1 style="font-size:24px;margin-top:4px;">Verify One Hash. Walk Into the Wall of IP.</h1>
+          <p class="meta-line" style="margin-top:6px;line-height:1.6;">
+            Paste any CARBON° SHA-256 hash or click a record below to open the formatted inspection output immediately, with the raw GitHub source file and reproduction runner sitting right alongside it. No sign-up blocker stands between a reviewer and public proof.
+          </p>
+        </div>
+        <span class="status-chip ok mono">8 VERIFIED RECORDS · 4 WINGS</span>
+      </div>
+
+      <form id="resolver-form" class="resolver-form">
+        <label for="hash-input" class="hidden">Paste SHA-256 hash or record ID</label>
+        <input
+          id="hash-input"
+          type="text"
+          class="resolver-input mono"
+          placeholder="Paste any CARBON° SHA-256 digest, 6+ char prefix, or ID (e.g. 59430529, d8ad3fc0, JVR-01, EVID-04)…"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn gold mono">Resolve Hash →</button>
+        <button id="clear-resolver-btn" type="button" class="btn mono">Reset</button>
+      </form>
+      <div id="resolver-feedback" class="mono meta-line" style="margin-top:8px;"></div>
+
+      <div id="quick-samples" class="row-start mono divider" style="margin-top:12px;"></div>
+    </header>
+
+    <!-- Spotlight: "The Tasteful Other Side" (Dual Pane) -->
+    <section id="spotlight-stage" class="panel" aria-live="polite">
+      <div class="row" style="margin-bottom:14px;">
+        <div>
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.06em;">
+            HASH OUTPUT INSPECTOR · FORMATTED PROOF + RAW SOURCE
+          </div>
+          <h2 id="spot-heading" style="font-size:18px;margin-top:3px;">Loading proof record…</h2>
+        </div>
+        <div class="row-start mono">
+          <span id="spot-status-chip" class="status-chip ok">--</span>
+          <button id="copy-link-btn" type="button" class="btn sm mono">Copy ?hash= Permalink</button>
+        </div>
+      </div>
+
+      <div class="spotlight-grid">
+        <!-- Left Pane: Formatted Output -->
+        <div class="pane-card" id="spot-left"></div>
+        <!-- Right Pane: Raw GitHub & Local Reproducibility -->
+        <div class="pane-card" id="spot-right"></div>
+      </div>
+    </section>
+
+    <!-- Wall of IP — Section A: Accolades & Milestones Strip -->
+    <section class="panel">
+      <div class="row" style="margin-bottom:14px;">
+        <div>
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.06em;">
+            WALL OF IP · SECTION A · VERIFIED ACCOLADES &amp; MILESTONES
+          </div>
+          <h2 style="font-size:18px;margin-top:3px;">Eight Bounded Execution Records — Click Any Tile to Inspect</h2>
+        </div>
+        <span class="meta-line mono">Every figure tied to a recorded commit, receipt, or live header</span>
+      </div>
+      <div id="accolades-grid" class="accolades-grid"></div>
+    </section>
+
+    <!-- Wall of IP — Section B: 4 Sovereign CARBON° IP Pillars -->
+    <section class="panel">
+      <div class="row" style="margin-bottom:14px;">
+        <div>
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.06em;">
+            WALL OF IP · SECTION B · FOUR SOVEREIGN IP PILLARS
+          </div>
+          <h2 style="font-size:18px;margin-top:3px;">Independent Execution Boundaries Connected Only by Signed Receipts</h2>
+        </div>
+        <span class="meta-line mono">Zero cross-repo code imports · Zero shared mutable runtime state</span>
+      </div>
+      <div id="pillars-grid" class="pillars-grid"></div>
+    </section>
+
+    <!-- Wall of IP — Section C: Full 4-Wing Filterable Proof Ledger -->
+    <section class="panel">
+      <div class="row" style="margin-bottom:12px;">
+        <div>
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.06em;">
+            WALL OF IP · SECTION C · COMPLETE 4-WING PROOF LEDGER
+          </div>
+          <h2 style="font-size:18px;margin-top:3px;">Browse All Four Evidence Wings or Jump Directly to Raw GitHub Files</h2>
+        </div>
+      </div>
+      <div id="wing-filters" class="row-start mono" style="margin-bottom:14px;"></div>
+      <div id="ledger-grid" class="ledger-grid"></div>
+    </section>
+
+    <!-- Measured Commercial Engagement Footer -->
+    <section class="panel">
+      <div class="row">
+        <div style="max-width:720px;">
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.06em;">
+            ENGAGEMENT BOUNDARY · MEASURED &amp; SCOPE-LOCKED
+          </div>
+          <h2 style="font-size:17px;margin-top:4px;">
+            $30 Single-Flow Proof · $299 3-Run Stress Pass · $450–$1,800 Bounded Audits · $1,110–$2,220 1-of-1 Flagship Build
+          </h2>
+          <p class="meta-line" style="margin-top:6px;line-height:1.6;">
+            Cleared funds start the clock via Instant EFT, Card, Apple Pay, SnapScan, Capitec Pay, or direct Bank Transfer (USD ACH, GBP Faster Payments, EUR SEPA, ZAR EFT / PayShap). Zero pre-payment debugging, zero auto-billing, and binary pass/fail delivery backed by SHA-256 receipts.
+          </p>
+        </div>
+        <div class="row-start mono">
+          <a class="btn" href="mailto:amxglobal@amillimatrix.com">amxglobal@amillimatrix.com</a>
+          <a class="btn gold" href="https://amillimatrix.com/#mandates" target="_blank" rel="noopener noreferrer">Lock Scope &amp; Request Invoice →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="row meta-line mono divider">
+      <span>CARBON° BUSINESS by AMiLLiMATRiX · Public Exhibition (Zero-Dependency Static)</span>
+      <span>Canon: AMX-CANON-01.12-BECOME-THE-ONE</span>
+    </footer>
+  </div>
+
+  <script>
+    const DISPOSABLE_DOMAINS = new Set([
+      'mailinator.com', 'guerrillamail.com', 'guerrillamailblock.com', '10minutemail.com',
+      'tempmail.com', 'temp-mail.org', 'yopmail.com', 'sharklasers.com', 'trashmail.com',
+      'dispostable.com', 'throwawaymail.com', 'getnada.com', 'maildrop.cc', 'fakeinbox.com',
+      'burnermail.io', 'mohmal.com', 'emailondeck.com'
+    ]);
+
+    const WINGS = [
+      { key: 'red', sym: '♠', label: 'I · CI & Builds', short: 'CI & Builds' },
+      { key: 'blue', sym: '♥', label: 'II · Blind JVR', short: 'Blind JVR' },
+      { key: 'amber', sym: '♦', label: 'III · Integrity & Calibration', short: 'Integrity & Calibration' },
+      { key: 'emerald', sym: '♣', label: 'IV · Live Wire & Rails', short: 'Live Wire & Rails' }
+    ];
+
+    const SOVEREIGN_PILLARS = [
+      {
+        num: '01',
+        name: 'CARBON° GRAVITY',
+        role: 'JVR Engine & Boundary Console',
+        detail: 'Deterministic 3-level Gravity Risk Scale, corporate email OTP gate, 90d immutable receipt registry, and 55-candidate blind JVR engine.',
+        linkLabel: 'Open 5/5 Verifier ↗',
+        url: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-11-25/verify.mjs'
+      },
+      {
+        num: '02',
+        name: 'CARBON° SEARCH',
+        role: 'INTENTION V1 Core (9 Oct 2026)',
+        detail: 'Passed 36/36 Search-specific fail-to-pass tests and 81/81 full-repository CI checks across a 4h 28m 17s recorded window.',
+        linkLabel: 'Inspect CI Record ↗',
+        url: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md'
+      },
+      {
+        num: '03',
+        name: 'CARBON° MARKETPLACE',
+        role: 'Bounded Rules (8 Oct 2026)',
+        detail: 'Passed 50/50 executable bounded-rules tests inside a 1h 28m 19s commit interval under SANDBOX_NO_MONEY_MOVED bounds.',
+        linkLabel: 'Inspect Build Record ↗',
+        url: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md'
+      },
+      {
+        num: '04',
+        name: 'CARBON° BUSINESS',
+        role: 'AMiLLiMATRiX Production Wire',
+        detail: 'Cloud Run (carbon-business-00011-cvr) serving 3/3 HTTPS HTTP/2 200 hostnames, HSTS preload, X-Frame-Options: DENY, and live evidence JSON.',
+        linkLabel: 'Live Dossier JSON ↗',
+        url: 'https://amillimatrix.com/api/carbon/evidence/dossier'
+      }
+    ];
+
+    const RECORDS = [
+      {
+        id: 'JVR-01',
+        dossierId: 'EVID-01',
+        wing: 'blue',
+        metricBadge: '5/5 LIVE VERIFIER',
+        shortTitle: '5/5 Blind JVR Bug & Spec Verifier',
+        subtitle: '25 Nov 2026 · Node.js 22 Public Harness',
+        statusText: 'VERIFIED IN PUBLIC ARCHIVE',
+        statusTone: 'ok',
+        primaryHash: '5943052940a1f57ea85d39dd1b7a46fa8c987e7b35f92e5eca4705fa2a19214b',
+        sampleLabel: 'verify.mjs · 59430529…',
+        claim: 'Five locked blind JavaScript test suites reproduce 5/5 supplied BASE defect failures and pass 5/5 transparent specification-derived positive-control implementations.',
+        rows: [
+          ['B1_WEBHOOK_REPLAY_GUARD', 'Supplied BASE: FAIL (expected) -> Spec Ref: PASS'],
+          ['B2_SLIDING_WINDOW_RATE_LIMITER', 'Supplied BASE: FAIL (expected) -> Spec Ref: PASS'],
+          ['B3_SEAT_LOCK_EXPIRY_MANAGER', 'Supplied BASE: FAIL (expected) -> Spec Ref: PASS'],
+          ['B4_RBAC_SHARE_LINK_RESOLVER', 'Supplied BASE: FAIL (expected) -> Spec Ref: PASS'],
+          ['B5_IDEMPOTENT_STATE_MACHINE', 'Supplied BASE: FAIL (expected) -> Spec Ref: PASS']
+        ],
+        hashes: [
+          ['Locked Suite Source SHA-256 (RUNTIME_TEST_SUITES)', '5943052940a1f57ea85d39dd1b7a46fa8c987e7b35f92e5eca4705fa2a19214b'],
+          ['Live Dossier Digest (EVID-01 · axis02NegativeControl)', 'cc69b18b4f2e937d36c1be65b92aeda5d5918ff3a765a82b01b4d0b1977821b2'],
+          ['Harness File SHA-256 (jvr_blind_clean.mjs)', '0672482cff1fed9ec9b4fc321c565a7347057e73f542c6d550af1e17757271f3'],
+          ['Verifier File SHA-256 (verify.mjs)', '440b0114148b86248e995c961549b3580394bb874b8817ad8a998bbb154f615b'],
+          ['Reference Implementations File SHA-256', '64db66029923ae95f9ed800681fdadf682b6e2b32b2a756e5195f14897e2cf4f'],
+          ['RESULTS.md File SHA-256', 'c5d4a9a9df6bce9795072edd20076b51d3a9e13f51629d80fa094db90ea6d5ce']
+        ],
+        ceiling: 'Visible specs and supplied BASE fixtures only. Hidden GOLD/M1/M2/M3 candidates are excluded publicly; reference implementations are transparent positive controls rather than external vendor submissions.',
+        ghUrl: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-11-25/verify.mjs',
+        ghLabel: 'Inspect verify.mjs on GitHub ↗',
+        secondaryLinks: [
+          ['RESULTS.md ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-11-25/RESULTS.md'],
+          ['jvr_blind_clean.mjs ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-11-25/jvr_blind_clean.mjs']
+        ],
+        reproduceCmd: 'git clone https://github.com/BullRulez/BullRulez-carbon-public-evidence.git && cd BullRulez-carbon-public-evidence && node jvr/2026-11-25/verify.mjs',
+        standards: [
+          ['NIST SP 800-53 (SA-11)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=SA-11'],
+          ['OWASP ASVS v4.0', 'https://owasp.org/www-project-application-security-verification-standard/']
+        ],
+        salesLabel: 'Close $30 Ghost Run →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'CI-01',
+        dossierId: 'EVID-02',
+        wing: 'red',
+        metricBadge: '50/50 CI TESTS',
+        shortTitle: 'CARBON° Marketplace 50/50 Bounded CI',
+        subtitle: '8 Oct 2026 · 1h 28m 19s Window',
+        statusText: 'VERIFIED IN PUBLIC ARCHIVE',
+        statusTone: 'ok',
+        primaryHash: 'd8ad3fc0991f547e54d7b8aa3ff4ffa76d6a3414a0ee014603d2b307692e91a0',
+        sampleLabel: 'Marketplace · d8ad3fc0…',
+        claim: 'CARBON° Intent-Weighted Marketplace passed 50/50 executable bounded-rules tests inside a 1h 28m 19s repository-bounded commit interval.',
+        rows: [
+          ['Observed Merge-Base', '0e837bb4ad624fe5c5a0421ddab78ea92a35a094 (2026-10-08T18:02:13Z)'],
+          ['Milestone Commit (50/50 CI)', '1e10eb536d3f5807ebc4864c03eed77b93885780 (Run 37830429499 / Job 113494041151)'],
+          ['Verified Evidence Head', 'fd14ec8733ae1c3652c8cc5ad8424a0fd6caaffc (2026-10-08T19:30:32Z)'],
+          ['Recorded Window & Bounds', '1h 28m 19s interval · 24 files (+2,455/-2) · SANDBOX_NO_MONEY_MOVED']
+        ],
+        hashes: [
+          ['Live Dossier Digest (EVID-02 · axis03ConcurrencyCas)', 'd8ad3fc0991f547e54d7b8aa3ff4ffa76d6a3414a0ee014603d2b307692e91a0'],
+          ['Benchmark Record SHA-256 (AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md)', '23bb70bb0b15dfff4b2b5ab92758e4d8ce85b52dee9f5967983e4a04ff319808']
+        ],
+        ceiling: 'Source-recorded CI build milestone. Single-prompt session continuity is Owner-attested; sandboxed money adapter had money_moved=false and makes no live escrow or customer revenue claim.',
+        ghUrl: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md',
+        ghLabel: 'Inspect Build Benchmark on GitHub ↗',
+        secondaryLinks: [
+          ['builds/ Directory ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/tree/main/builds'],
+          ['Live Dossier JSON ↗', 'https://amillimatrix.com/api/carbon/evidence/dossier']
+        ],
+        reproduceCmd: '',
+        standards: [
+          ['NIST SSDF SP 800-218 (PW.8)', 'https://csrc.nist.gov/pubs/sp/800/218/final'],
+          ['SLSA Build Provenance', 'https://slsa.dev/']
+        ],
+        salesLabel: 'Close $299 Stress Pass →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'CI-02',
+        dossierId: 'EVID-03',
+        wing: 'red',
+        metricBadge: '36/36 + 81/81 CI',
+        shortTitle: 'CARBON° Search 36/36 F2P & 81/81 P2P CI',
+        subtitle: '9 Oct 2026 · 4h 28m 17s Window',
+        statusText: 'VERIFIED IN PUBLIC ARCHIVE',
+        statusTone: 'ok',
+        primaryHash: '7ef32c8bf7eac7e3c6993fbfceac898eb326606f33b690a056e1970309dc33d6',
+        sampleLabel: 'Search · 7ef32c8b…',
+        claim: 'CARBON° Search passed 36/36 Search-specific fail-to-pass tests and 81/81 full-repository pass-to-pass CI checks across a 4h 28m 17s commissioning-to-deployed window.',
+        rows: [
+          ['Implementation Commit', '7ef32c8bf7eac7e3c6993fbfceac898eb326606f · 19 files (+2,203/-2)'],
+          ['GitHub Actions Run / Job', 'Run 37938409610 / Job 113846242264 · 81 passed in 1.24s (36/36 Search F2P)'],
+          ['Promotion & Render Deploy', '69834610dfb0945490b5d6f8047c8d99a0f83477 · dep-db4etmhsrm7s73at92gg'],
+          ['Combined Oct 8–9 Sum', '5h 56m 36s across two separate consecutive-day builds']
+        ],
+        hashes: [
+          ['Live Dossier Digest (EVID-03 · axis01MultiFile)', '7ef32c8bf7eac7e3c6993fbfceac898eb326606f33b690a056e1970309dc33d6'],
+          ['Benchmark Record SHA-256 (AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md)', '23bb70bb0b15dfff4b2b5ab92758e4d8ce85b52dee9f5967983e4a04ff319808']
+        ],
+        ceiling: 'Historical repository CI delivery evidence scoped strictly to the October 8–9 builds; not a world-record, market-ranking, or universal productivity claim.',
+        ghUrl: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/builds/AMX_TWO_BUILD_BENCHMARK_2026-10-08_09.md',
+        ghLabel: 'Inspect Search CI Record on GitHub ↗',
+        secondaryLinks: [
+          ['Repo Archive README ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/README.md'],
+          ['Live Dossier JSON ↗', 'https://amillimatrix.com/api/carbon/evidence/dossier']
+        ],
+        reproduceCmd: '',
+        standards: [
+          ['NIST SSDF SP 800-218 (PW.8)', 'https://csrc.nist.gov/pubs/sp/800/218/final'],
+          ['ISO/IEC/IEEE 29119', 'https://www.iso.org/standard/81291.html']
+        ],
+        salesLabel: 'Close Multi-Flow Hardening ($299+) →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'D04-01',
+        dossierId: 'EVID-04',
+        wing: 'amber',
+        metricBadge: '143/148 (96.62%)',
+        shortTitle: 'D04 Frozen 88-Control Integrity',
+        subtitle: '10 Oct 2026 · 5 Disclosed Gaps',
+        statusText: 'VERIFIED IN PUBLIC ARCHIVE',
+        statusTone: 'ok',
+        primaryHash: 'c1be65b92aeda5d54e51d9a2d812e4d989c8b93bb00529ff62c6ffbc7d592227',
+        sampleLabel: 'D04 · c1be65b9…',
+        claim: 'Frozen 88-control enterprise benchmark preserved its immutable original vector (77 PASS / 6 PARTIAL / 5 FAIL = 143/158) and recomputed measured-scope 143/148 (96.62%) with 5 unmeasured controls openly disclosed.',
+        rows: [
+          ['Benchmark ID', 'AMX-D04-ENTERPRISE-CORPORATE-CONTROLS-V1 (Frozen 10 Oct 2026)'],
+          ['Frozen Weights', '70 critical x2 + 18 normal x1 = 158 total weight'],
+          ['No-Tamper Flags', 'criteria_changed=false · weights_changed=false · pass_rule_changed=false'],
+          ['Disclosed Measured Scope', '77 PASS · 6 PARTIAL · 0 measured FAIL · 5 UNMEASURED_NOT_PROVEN (143/148 = 96.62%)']
+        ],
+        hashes: [
+          ['Live Dossier Digest (EVID-04 · axis04SelfHealingR2r)', 'c1be65b92aeda5d54e51d9a2d812e4d989c8b93bb00529ff62c6ffbc7d592227'],
+          ['D04 Record File SHA-256 (D04_COUNTING_INTEGRITY_AND_CLEAN_RUN_2026-10-10.md)', 'bd1181868b49b38ecf5fadf4fb23bde4c02c1519af8607e527d9b11292a43813']
+        ],
+        ceiling: 'AMX-defined internal composite benchmark — explicitly NOT third-party ISO, COBIT, TOGAF, or SOC 2 certification. Separate Owner-reported clean rerun is labeled separately due to missing primary artifact.',
+        ghUrl: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/enterprise/D04_COUNTING_INTEGRITY_AND_CLEAN_RUN_2026-10-10.md',
+        ghLabel: 'Inspect D04 Integrity Record on GitHub ↗',
+        secondaryLinks: [
+          ['enterprise/ Directory ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/tree/main/enterprise'],
+          ['Live Dossier JSON ↗', 'https://amillimatrix.com/api/carbon/evidence/dossier']
+        ],
+        reproduceCmd: '',
+        standards: [
+          ['NIST SP 800-53 (AU-9)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AU-9'],
+          ['AICPA SOC 2 Criteria', 'https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services']
+        ],
+        salesLabel: 'Close Bounded Audit ($450–$1,800) →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'JVR-02',
+        dossierId: 'SERIES-III',
+        wing: 'blue',
+        metricBadge: '36 CANDIDATES · S3',
+        shortTitle: 'Series III Hard-Core Blind JVR',
+        subtitle: '4 Dec 2026 · Locally Sealed Receipt',
+        statusText: 'LOCALLY SEALED · STAGED FOR PUSH',
+        statusTone: 'warn',
+        primaryHash: 'b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e',
+        sampleLabel: 'Series III · b23cac64…',
+        claim: 'Across 3 complex stateful systems (Escrow Splitter, Hash-Chained Audit Log, Atomic Hierarchical Quota Bucket — 36 candidates: 9 GOLD + 3 BASE + 24 mutants), 3 of 3 heavy blind suites failed the GOLD gate while the 1 minimalist suite that passed 9/9 GOLD missed 17/24 real mutants (71% escape rate).',
+        rows: [
+          ['s3_blind_minimalist', 'PASS (9/9 GOLD) · 19/36 (52.8%) · 7/24 mutants killed (17 escaped)'],
+          ['s3_blind_standard', 'FAIL-CLOSED (6/9 GOLD) · 33/36 · 24/24 mutants (shifted eps broke D3 GOLD)'],
+          ['demonstrator01_v2', 'FAIL-CLOSED (6/9 GOLD) · 31/36 · 22/24 mutants (hardcoded fee 77 vs 33 broke D1 GOLD)'],
+          ['candidate_2', 'FAIL-CLOSED (3/9 GOLD) · 30/36 · 24/24 mutants (invalid expiry + tenant debit broke D1/D3)']
+        ],
+        hashes: [
+          ['Combined Receipt SHA-256 (S3_BENCHMARK_RECEIPT.json -> receiptSha256)', 'b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e'],
+          ['Series III Harness SHA-256 (receipts/s3_harness.mjs)', '2d38ddae4b3618c2a0e76dee7d0760eb6fc5a9615d91f3f14c1b41d2c0d1096b'],
+          ['Receipt File SHA-256 (receipts/S3_BENCHMARK_RECEIPT.json)', '29aacc163031ffad0b57dfaa274ef40376ad49dc9b08c162d89359207e25be50']
+        ],
+        ceiling: 'Synthetic 36-candidate Node.js 22 harness (D1–D3) executed in isolated subprocesses on 4 Dec 2026 (2026-12-04T23:56:19.963Z). Published on GitHub main under jvr/2026-12-04-series3/ with one-command verification (node jvr/2026-12-04-series3/verify.mjs). Does not claim production certification or external customer codebase evaluation.',
+        ghUrl: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-12-04-series3/S3_BENCHMARK_RECEIPT.json',
+        ghLabel: 'Inspect S3_BENCHMARK_RECEIPT.json on GitHub ↗',
+        secondaryLinks: [
+          ['s3_harness.mjs (GitHub) ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-12-04-series3/s3_harness.mjs'],
+          ['verify.mjs (GitHub) ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-12-04-series3/verify.mjs'],
+          ['RESULTS.md (GitHub) ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-12-04-series3/RESULTS.md']
+        ],
+        reproduceCmd: 'git clone https://github.com/BullRulez/BullRulez-carbon-public-evidence.git && cd BullRulez-carbon-public-evidence && node jvr/2026-12-04-series3/verify.mjs',
+        hasS3Inspector: true,
+        standards: [
+          ['NIST SP 800-53 (SA-11)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=SA-11'],
+          ['ISO/IEC/IEEE 29119', 'https://www.iso.org/standard/81291.html']
+        ],
+        salesLabel: 'Close $30 Ghost Run →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'WIRE-01',
+        dossierId: 'EVID-05',
+        wing: 'emerald',
+        metricBadge: '3/3 HTTPS 200',
+        shortTitle: 'Live Production Wire & Security Headers',
+        subtitle: 'Cloud Run carbon-business-00011-cvr',
+        statusText: 'VERIFIED ON LIVE PRODUCTION',
+        statusTone: 'ok',
+        primaryHash: '3842ebb78e5f772050a3f5e1781b93376f331dfbeaaf1606991345bc5e6c1b80',
+        sampleLabel: 'Live Wire · 3842ebb7…',
+        claim: 'All 3 public hostnames serve live Cloud Run (carbon-business-00011-cvr) over HTTPS HTTP/2 200 with HSTS preload, X-Frame-Options: DENY, 401 fail-closed admin boundaries, and SPF/DMARC/MX records.',
+        rows: [
+          ['3/3 Public Hostnames', 'amillimatrix.com · www.amillimatrix.com · carbon.amillimatrix.com (HTTP/2 200)'],
+          ['Transport & Headers', 'HSTS max-age=63072000; includeSubDomains; preload · DENY · nosniff'],
+          ['Fail-Closed Boundaries', 'isProduction=true · canClaimDevPasscode=false · HTTP 401 admin lock'],
+          ['Live CAS Head Epoch 501', 'd3d2f3d66129cf796432d051fe560e6caf069752ac779808bbb42645b5219f54']
+        ],
+        hashes: [
+          ['Live Dossier Digest (EVID-05 · axis05CrossCalibration)', '3842ebb78e5f772050a3f5e1781b93376f331dfbeaaf1606991345bc5e6c1b80'],
+          ['Live CAS Head Epoch 501 (liveCasHeadEpoch501)', 'd3d2f3d66129cf796432d051fe560e6caf069752ac779808bbb42645b5219f54']
+        ],
+        ceiling: 'Verifies live serving infrastructure, headers, DNS records, and public endpoints for carbon-business. Does not claim Cloud Run hosting for separate services not yet deployed.',
+        ghUrl: 'https://amillimatrix.com/api/carbon/evidence/dossier',
+        ghLabel: 'Inspect Live Production Dossier JSON ↗',
+        secondaryLinks: [
+          ['Live /api/health ↗', 'https://amillimatrix.com/api/health'],
+          ['amillimatrix.com ↗', 'https://amillimatrix.com/']
+        ],
+        reproduceCmd: 'curl -sS -I https://carbon.amillimatrix.com && curl -sS https://amillimatrix.com/api/carbon/evidence/dossier',
+        standards: [
+          ['IETF RFC 6797 (HSTS)', 'https://datatracker.ietf.org/doc/html/rfc6797'],
+          ['IETF RFC 7208 (SPF)', 'https://datatracker.ietf.org/doc/html/rfc7208'],
+          ['OWASP Secure Headers', 'https://owasp.org/www-project-secure-headers/']
+        ],
+        salesLabel: 'Close 1-of-1 Flagship Build ($1,110–$2,220) →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'RAIL-01',
+        dossierId: 'EVID-06',
+        wing: 'emerald',
+        metricBadge: '30,000 PROFILES',
+        shortTitle: 'Customer.io US Workspace 241814 Grant',
+        subtitle: 'Onboarding Rails · Subprocessor Isolation',
+        statusText: 'VERIFIED ON LIVE PRODUCTION',
+        statusTone: 'ok',
+        primaryHash: '7ddf5499e449ff1c2342a2cef0274b4a27d99bed1461440866ed3f5b61b478db',
+        sampleLabel: 'Workspace 241814 · 7ddf5499…',
+        claim: 'Verified Customer.io Startup Program grant on US Workspace 241814 (30,000 profile capacity) paired with clean-room pre-flight secret/PII gating and verified sender domain.',
+        rows: [
+          ['Workspace & Region', 'Customer.io US Track API · Workspace 241814 (30,000 profiles)'],
+          ['Verified Sender Domain', 'dispatch@carbon.amillimatrix.com'],
+          ['Clean-Room Guard', 'Pre-flight secret & PII scrubber before outbound payload emission'],
+          ['Link Integrity Policy', 'Plain-text bare HTTPS URLs only — tracking/redirector wrapping prohibited']
+        ],
+        hashes: [
+          ['Live Dossier Digest (EVID-06 · axis06SubprocessorIsolation)', '7ddf5499e449ff1c2342a2cef0274b4a27d99bed1461440866ed3f5b61b478db']
+        ],
+        ceiling: 'Establishes active Workspace capacity and verified pre-flight separation; customer settlements run via Instant EFT, Card, Apple Pay, SnapScan, or direct Bank Transfer (USD ACH, GBP Faster Payments, EUR SEPA, ZAR EFT / PayShap).',
+        ghUrl: 'https://amillimatrix.com/api/carbon/evidence/dossier',
+        ghLabel: 'Inspect Live Dossier EVID-06 JSON ↗',
+        secondaryLinks: [
+          ['AMiLLiMATRiX Storefront ↗', 'https://amillimatrix.com/'],
+          ['Public Evidence GitHub ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence']
+        ],
+        reproduceCmd: '',
+        standards: [
+          ['IETF RFC 7208 (SPF)', 'https://datatracker.ietf.org/doc/html/rfc7208'],
+          ['NIST SP 800-53 (SC-7)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=SC-7']
+        ],
+        salesLabel: 'Lock Scope & Request Invoice →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      },
+      {
+        id: 'DS0188-01',
+        dossierId: 'EVID-07',
+        wing: 'amber',
+        metricBadge: '69 CITATIONS · 14P',
+        shortTitle: 'DS-0188 Calibration & External Citation Archive',
+        subtitle: '69 External Citations · 14-Page Audit Record',
+        statusText: 'VERIFIED IN LIVE DOSSIER',
+        statusTone: 'ok',
+        primaryHash: 'c28cff951faf48acaeb6f43649bb58b9728d34353ca68d874f96d5ce9153f166',
+        sampleLabel: 'DS-0188 · c28cff95…',
+        claim: 'DS-0188 calibration addendum and full 14-page calibration audit record locked on server with 69 external research citations.',
+        rows: [
+          ['Archive Scope', 'DS-0188 Addendum & Full Calibration Sweep (14-Page Audit PDF)'],
+          ['Citation Grounding', '69 external engineering and standards research citations'],
+          ['Canonical Dossier Axis', 'EVID-07 · axis07GenesisDs0188']
+        ],
+        hashes: [
+          ['Live Dossier Digest (EVID-07 · axis07GenesisDs0188)', 'c28cff951faf48acaeb6f43649bb58b9728d34353ca68d874f96d5ce9153f166']
+        ],
+        ceiling: 'Engineering research archive and audit documentation — explicitly NOT a third-party statutory certification or closed dataset sale.',
+        ghUrl: 'https://amillimatrix.com/api/carbon/evidence/dossier',
+        ghLabel: 'Inspect Live Dossier EVID-07 JSON ↗',
+        secondaryLinks: [
+          ['Public Evidence GitHub ↗', 'https://github.com/BullRulez/BullRulez-carbon-public-evidence'],
+          ['AMiLLiMATRiX Storefront ↗', 'https://amillimatrix.com/']
+        ],
+        reproduceCmd: '',
+        standards: [
+          ['ISO/IEC/IEEE 29119', 'https://www.iso.org/standard/81291.html'],
+          ['NIST SSDF SP 800-218', 'https://csrc.nist.gov/pubs/sp/800/218/final']
+        ],
+        salesLabel: 'Close Bounded Audit ($450–$1,800) →',
+        salesUrl: 'https://amillimatrix.com/#mandates'
+      }
+    ];
+
+    const EMBEDDED_S3_SUMMARY = {
+      schemaVersion: 'CARBON-S3-HARDCORE-36-V1',
+      executedAtUtc: '2026-12-04T23:56:19.963Z',
+      receiptSha256: 'b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e',
+      workers: [
+        { name: 's3_blind_minimalist', gold: '9/9', score: '19/36 (52.8%)', mutants: '7/24 (17 escaped)', failClosedPass: true },
+        { name: 's3_blind_standard', gold: '6/9', score: '33/36 (91.7%)', mutants: '24/24', failClosedPass: false },
+        { name: 'demonstrator01_v2', gold: '6/9', score: '31/36 (86.1%)', mutants: '22/24', failClosedPass: false },
+        { name: 'candidate_2', gold: '3/9', score: '30/36 (83.3%)', mutants: '24/24', failClosedPass: false }
+      ]
+    };
+
+    let selectedId = 'JVR-01';
+    let matchedHashValue = '';
+    let activeWing = 'all';
+    let sealResultHtml = '';
+    let s3LoadedData = null;
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function resolveQuery(rawQuery) {
+      const q = String(rawQuery || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      if (!q) return { record: RECORDS[0], matchedHash: RECORDS[0].primaryHash, note: '' };
+
+      // 1. Exact ID or Dossier ID match
+      const byId = RECORDS.find(
+        (r) => r.id.toLowerCase() === q || r.dossierId.toLowerCase() === q
+      );
+      if (byId) {
+        return { record: byId, matchedHash: byId.primaryHash, note: `Resolved identifier ${byId.id} (${byId.dossierId}).` };
+      }
+
+      // 2. Full or prefix hash match (minimum 5 hex chars)
+      if (/^[a-f0-9]{5,64}$/.test(q)) {
+        for (const r of RECORDS) {
+          for (const [, digest] of r.hashes) {
+            if (digest.toLowerCase() === q || digest.toLowerCase().startsWith(q)) {
+              return { record: r, matchedHash: digest, note: `Matched recorded SHA-256 on ${r.id} (${digest.slice(0, 12)}…).` };
+            }
+          }
+        }
+      }
+
+      // 3. Text keyword fallback
+      const byText = RECORDS.find(
+        (r) =>
+          r.shortTitle.toLowerCase().includes(q) ||
+          r.claim.toLowerCase().includes(q)
+      );
+      if (byText) {
+        return { record: byText, matchedHash: byText.primaryHash, note: `Matched archive entry ${byText.id}.` };
+      }
+
+      return null;
+    }
+
+    function syncUrlParam(hashValue) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('hash', hashValue);
+        window.history.replaceState({}, '', u.toString());
+      } catch {}
+    }
+
+    function selectRecord(id, hashOverride = '', scrollSpotlight = false) {
+      const rec = RECORDS.find((r) => r.id === id) || RECORDS[0];
+      selectedId = rec.id;
+      matchedHashValue = hashOverride || rec.primaryHash;
+      sealResultHtml = '';
+      syncUrlParam(matchedHashValue);
+      renderAll();
+      if (scrollSpotlight) {
+        document.getElementById('spotlight-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderQuickSamples() {
+      const container = document.getElementById('quick-samples');
+      container.innerHTML = `<span class="meta-line" style="font-weight:700;">QUICK HASH SAMPLES:</span>` +
+        RECORDS.map((r) => {
+          const active = r.id === selectedId ? 'is-current' : '';
+          return `<button type="button" class="sample-chip mono ${active}" data-pick-id="${esc(r.id)}" data-pick-hash="${esc(r.primaryHash)}">${esc(r.sampleLabel)}</button>`;
+        }).join('');
+      container.querySelectorAll('[data-pick-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('hash-input').value = btn.dataset.pickHash;
+          document.getElementById('resolver-feedback').textContent = `Resolved ${btn.dataset.pickId} (${btn.dataset.pickHash.slice(0, 12)}…).`;
+          selectRecord(btn.dataset.pickId, btn.dataset.pickHash, true);
+        });
+      });
+    }
+
+    function renderSpotlight() {
+      const rec = RECORDS.find((r) => r.id === selectedId) || RECORDS[0];
+      const wing = WINGS.find((w) => w.key === rec.wing);
+
+      document.getElementById('spot-heading').textContent = `${rec.id} (${rec.dossierId}) — ${rec.shortTitle}`;
+      const chip = document.getElementById('spot-status-chip');
+      chip.textContent = rec.statusText;
+      chip.className = `status-chip mono ${rec.statusTone === 'warn' ? 'warn' : 'ok'}`;
+
+      const leftEl = document.getElementById('spot-left');
+      leftEl.innerHTML = `
+        <div class="row">
+          <span class="status-chip gold mono">${esc(wing.sym)} ${esc(wing.label.toUpperCase())}</span>
+          <span class="mono meta-line">${esc(rec.subtitle)}</span>
+        </div>
+        <div>
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;">VERIFIABLE CLAIM OUTPUT</div>
+          <p style="margin-top:4px;font-size:14px;font-weight:600;line-height:1.55;">${esc(rec.claim)}</p>
+        </div>
+        <div>
+          <div class="mono meta-line" style="font-weight:700;margin-bottom:6px;">RECORDED SOURCE EVIDENCE</div>
+          <div class="ev-table mono">
+            ${rec.rows.map(([k, v]) => `
+              <div class="ev-row">
+                <strong>${esc(k)}</strong>
+                <span class="break-word">${esc(v)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="hash-box mono">
+          <div class="row">
+            <span class="meta-line" style="font-weight:700;">RECORDED SHA-256 DIGESTS</span>
+            <button type="button" id="copy-primary-hash" class="btn sm mono">Copy Active Hash</button>
+          </div>
+          ${rec.hashes.map(([label, hex]) => {
+            const isMatched = hex.toLowerCase() === matchedHashValue.toLowerCase();
+            return `
+              <div class="hash-row ${isMatched ? 'matched' : ''}">
+                <span class="meta-line">${esc(label)}${isMatched ? ' · MATCHED' : ''}</span>
+                <span class="num break-all">${esc(hex)}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="scope-note">
+          <strong>Honest Scope Boundary:</strong> ${esc(rec.ceiling)}
+        </div>
+      `;
+
+      const rightEl = document.getElementById('spot-right');
+      rightEl.innerHTML = `
+        <div class="row">
+          <span class="mono gold-text" style="font-size:12px;font-weight:700;">RAW SOURCE &amp; REPRODUCIBILITY</span>
+          <span class="mono meta-line">Right Next Door</span>
+        </div>
+        <a href="${esc(rec.ghUrl)}" target="_blank" rel="noopener noreferrer" class="btn gold mono" style="width:100%;">
+          ${esc(rec.ghLabel)}
+        </a>
+        <div class="row-start mono">
+          ${rec.secondaryLinks.map(([lbl, url]) => `
+            <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="btn sm mono">${esc(lbl)}</a>
+          `).join('')}
+          <a href="${esc(rec.salesUrl)}" target="_blank" rel="noopener noreferrer" class="btn sm mono" style="border-color:var(--gold-line);color:var(--link);">
+            ${esc(rec.salesLabel)}
+          </a>
+        </div>
+        ${rec.reproduceCmd ? `
+          <div>
+            <div class="row" style="margin-bottom:6px;">
+              <span class="mono meta-line" style="font-weight:700;">LOCAL VERIFICATION COMMAND</span>
+              <button type="button" id="copy-cmd-btn" class="btn sm mono">Copy Command</button>
+            </div>
+            <div class="cmd-box mono" id="repro-cmd-text">${esc(rec.reproduceCmd)}</div>
+          </div>
+        ` : ''}
+        <div>
+          <div class="mono meta-line" style="font-weight:700;margin-bottom:6px;">EXTERNAL STANDARDS MAPPED</div>
+          <div class="row-start mono">
+            ${rec.standards.map(([sLbl, sUrl]) => `
+              <a href="${esc(sUrl)}" target="_blank" rel="noopener noreferrer" class="btn sm mono">${esc(sLbl)} ↗</a>
+            `).join('')}
+          </div>
+        </div>
+        <div class="divider">
+          <div class="mono meta-line" style="font-weight:700;margin-bottom:6px;">LOCAL WEBCRYPTO VERIFICATION SEAL (OPTIONAL)</div>
+          <p class="meta-line" style="margin-bottom:8px;">
+            Compute a local browser SHA-256 verification stamp linking ${esc(rec.id)}, its primary hash, and canonical raw URL. Adding an email is completely optional (disposable domains blocked).
+          </p>
+          <div class="row-start">
+            <input id="seal-email" type="email" class="resolver-input mono" style="min-height:36px;padding:6px 10px;font-size:12px;" placeholder="Optional: reviewer@company.com" />
+            <button id="run-seal-btn" type="button" class="btn sm mono">Seal Locally</button>
+          </div>
+          <div id="seal-output" class="mono ${sealResultHtml ? '' : 'hidden'}" style="margin-top:8px;padding:8px 10px;border-radius:6px;border:1px solid var(--gold-line);background:var(--gold-soft);font-size:12px;word-break:break-all;">${sealResultHtml}</div>
+        </div>
+        ${rec.hasS3Inspector ? `
+          <div class="divider">
+            <div class="row" style="margin-bottom:6px;">
+              <span class="mono gold-text" style="font-size:12px;font-weight:700;">SERIES III JSON RECEIPT BREAKDOWN</span>
+              <button type="button" id="load-s3-btn" class="btn sm mono">Load Live JSON</button>
+            </div>
+            <div id="s3-inspector-body" class="ev-table mono">
+              ${(s3LoadedData ? s3LoadedData.workers.map((w) => ({
+                name: w.worker,
+                gold: w.gold,
+                score: `${w.jvrScore} (${w.jvrPct}%)`,
+                mutants: w.mutants,
+                failClosedPass: w.failClosedPass
+              })) : EMBEDDED_S3_SUMMARY.workers).map((w) => `
+                <div class="ev-row">
+                  <strong>${esc(w.name)}</strong>
+                  <span>${esc(w.failClosedPass ? 'GOLD_PASS' : 'FAIL-CLOSED')} · GOLD ${esc(w.gold)} · ${esc(w.score)} · Mutants ${esc(w.mutants)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      const copyHashBtn = document.getElementById('copy-primary-hash');
+      if (copyHashBtn) {
+        copyHashBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(matchedHashValue || rec.primaryHash); } catch {}
+          copyHashBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyHashBtn.textContent = 'Copy Active Hash'; }, 1400);
+        });
+      }
+
+      const copyCmdBtn = document.getElementById('copy-cmd-btn');
+      if (copyCmdBtn) {
+        copyCmdBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(rec.reproduceCmd); } catch {}
+          copyCmdBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyCmdBtn.textContent = 'Copy Command'; }, 1400);
+        });
+      }
+
+      const sealBtn = document.getElementById('run-seal-btn');
+      if (sealBtn) {
+        sealBtn.addEventListener('click', async () => {
+          const rawEmail = (document.getElementById('seal-email').value || '').trim().toLowerCase();
+          const out = document.getElementById('seal-output');
+          if (rawEmail) {
+            const parts = rawEmail.split('@');
+            if (parts.length !== 2 || !parts[1].includes('.')) {
+              out.textContent = 'Enter a valid email or leave blank for anonymous local verification.';
+              out.classList.remove('hidden');
+              return;
+            }
+            if (DISPOSABLE_DOMAINS.has(parts[1])) {
+              out.textContent = `Disposable domain (${parts[1]}) blocked by local policy.`;
+              out.classList.remove('hidden');
+              return;
+            }
+          }
+          const reviewer = rawEmail || 'public-anonymous-reviewer';
+          const digest = await sha256Hex(`${rec.id}|${matchedHashValue}|${rec.ghUrl}|${reviewer}`);
+          sealResultHtml = esc(`✓ LOCAL WEBCRYPTO SHA-256 (${new Date().toISOString()}) · ${digest}`);
+          out.innerHTML = sealResultHtml;
+          out.classList.remove('hidden');
+        });
+      }
+
+      const loadS3Btn = document.getElementById('load-s3-btn');
+      if (loadS3Btn) {
+        loadS3Btn.addEventListener('click', async () => {
+          loadS3Btn.textContent = 'Loading…';
+          try {
+            const res = await fetch('./receipts/S3_BENCHMARK_RECEIPT.json');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            s3LoadedData = await res.json();
+            loadS3Btn.textContent = 'Live JSON Loaded ✓';
+            renderSpotlight();
+          } catch {
+            loadS3Btn.textContent = 'Embedded Fallback Active';
+          }
+        });
+      }
+    }
+
+    function renderAccolades() {
+      const grid = document.getElementById('accolades-grid');
+      grid.innerHTML = RECORDS.map((r) => {
+        const wing = WINGS.find((w) => w.key === r.wing);
+        const isActive = r.id === selectedId ? 'is-active' : '';
+        return `
+          <button type="button" class="accolade-tile ${isActive}" data-acc-id="${esc(r.id)}">
+            <div class="row mono" style="width:100%;font-size:12px;">
+              <span class="gold-text" style="font-weight:700;">${esc(wing.sym)} ${esc(r.metricBadge)}</span>
+              <span class="meta-line">${esc(r.id)}</span>
+            </div>
+            <strong style="font-size:13px;line-height:1.35;">${esc(r.shortTitle)}</strong>
+            <span class="meta-line">${esc(r.subtitle)}</span>
+            <span class="mono meta-line" style="font-size:12px;">${esc(r.primaryHash.slice(0, 14))}…</span>
+          </button>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-acc-id]').forEach((btn) => {
+        btn.addEventListener('click', () => selectRecord(btn.dataset.accId, '', true));
+      });
+    }
+
+    function renderPillars() {
+      const grid = document.getElementById('pillars-grid');
+      grid.innerHTML = SOVEREIGN_PILLARS.map((p) => `
+        <article class="pillar-card">
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span class="mono gold-text" style="font-size:12px;font-weight:700;">PILLAR ${esc(p.num)}</span>
+            <h3 style="font-size:14px;">${esc(p.name)}</h3>
+            <div class="meta-line mono">${esc(p.role)}</div>
+            <p class="meta-line" style="line-height:1.5;margin-top:2px;">${esc(p.detail)}</p>
+          </div>
+          <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="btn sm mono" style="width:100%;">
+            ${esc(p.linkLabel)}
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function renderLedger() {
+      const filterBar = document.getElementById('wing-filters');
+      const filterDefs = [{ key: 'all', label: `ALL (${RECORDS.length})` }].concat(
+        WINGS.map((w) => ({
+          key: w.key,
+          label: `${w.sym} ${w.label} (${RECORDS.filter((r) => r.wing === w.key).length})`
+        }))
+      );
+      filterBar.innerHTML = filterDefs.map((f) => `
+        <button type="button" class="btn sm mono ${activeWing === f.key ? 'active-filter' : ''}" data-wing="${esc(f.key)}">${esc(f.label)}</button>
+      `).join('');
+      filterBar.querySelectorAll('[data-wing]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeWing = btn.dataset.wing;
+          renderLedger();
+        });
+      });
+
+      const list = activeWing === 'all' ? RECORDS : RECORDS.filter((r) => r.wing === activeWing);
+      const grid = document.getElementById('ledger-grid');
+      grid.innerHTML = list.map((r) => {
+        const wing = WINGS.find((w) => w.key === r.wing);
+        const selectedCls = r.id === selectedId ? 'is-selected' : '';
+        return `
+          <article class="ledger-card ${selectedCls}">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="row mono" style="font-size:12px;">
+                <span class="gold-text" style="font-weight:700;">${esc(wing.sym)} ${esc(wing.short)} · ${esc(r.id)}</span>
+                <span class="status-chip ${r.statusTone === 'warn' ? 'warn' : 'ok'}" style="padding:2px 8px;">${esc(r.dossierId)}</span>
+              </div>
+              <h3 style="font-size:15px;">${esc(r.shortTitle)}</h3>
+              <p class="meta-line" style="line-height:1.5;">${esc(r.claim)}</p>
+              <div class="mono meta-line break-all" style="padding-top:4px;border-top:1px solid var(--border-subtle);">
+                SHA-256: <span style="color:var(--fg);">${esc(r.primaryHash)}</span>
+              </div>
+            </div>
+            <div class="row-start mono">
+              <button type="button" class="btn sm gold" data-open-id="${esc(r.id)}">Inspect Hash Output</button>
+              <a href="${esc(r.ghUrl)}" target="_blank" rel="noopener noreferrer" class="btn sm">Raw Source ↗</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-open-id]').forEach((btn) => {
+        btn.addEventListener('click', () => selectRecord(btn.dataset.openId, '', true));
+      });
+    }
+
+    function renderAll() {
+      renderQuickSamples();
+      renderSpotlight();
+      renderAccolades();
+      renderPillars();
+      renderLedger();
+    }
+
+    document.getElementById('resolver-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('hash-input').value;
+      const hit = resolveQuery(raw);
+      const fb = document.getElementById('resolver-feedback');
+      if (!hit) {
+        fb.textContent = 'No matching SHA-256 hash or ID found in the 8 public records. Try pasting a valid digest prefix (e.g. 59430529, d8ad3fc0, b23cac64) or record ID (JVR-01).';
+        fb.style.color = 'var(--err)';
+        return;
+      }
+      fb.style.color = 'var(--ok)';
+      fb.textContent = hit.note || `Loaded ${hit.record.id}.`;
+      selectRecord(hit.record.id, hit.matchedHash, true);
+    });
+
+    document.getElementById('clear-resolver-btn').addEventListener('click', () => {
+      document.getElementById('hash-input').value = '';
+      document.getElementById('resolver-feedback').textContent = '';
+      selectRecord('JVR-01', RECORDS[0].primaryHash, false);
+    });
+
+    document.getElementById('copy-link-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('copy-link-btn');
+      try { await navigator.clipboard.writeText(window.location.href); } catch {}
+      btn.textContent = 'Permalink Copied ✓';
+      setTimeout(() => { btn.textContent = 'Copy ?hash= Permalink'; }, 1400);
+    });
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'obsidian' ? 'alabaster' : 'obsidian';
+      root.setAttribute('data-theme', next);
+      document.getElementById('theme-btn').textContent = `Polarity: ${next.toUpperCase()}`;
+    });
+
+    (function initFromUrl() {
+      let query = '';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        query = params.get('hash') || params.get('claim') || window.location.hash.replace(/^#/, '');
+      } catch {}
+      const hit = resolveQuery(query);
+      if (hit) {
+        selectedId = hit.record.id;
+        matchedHashValue = hit.matchedHash;
+        if (query) {
+          document.getElementById('hash-input').value = query;
+          document.getElementById('resolver-feedback').textContent = hit.note;
+        }
+      } else {
+        matchedHashValue = RECORDS[0].primaryHash;
+        document.getElementById('resolver-feedback').textContent = `No hash matched "${query}"; displaying default verifier record JVR-01.`;
+      }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

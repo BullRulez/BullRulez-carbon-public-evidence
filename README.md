@@ -18,6 +18,22 @@ This repository holds detached, public-safe evidence summaries and reproducibili
 
 The 930-assertion headline is scoped by the captured V2.2 dossier as 880/880 first-party D04 negative-control matrix assertions plus 50/50 Marketplace and perimeter CI checks. It is not an external run on the 619-task SWE-PatchTest dataset. The dossier labels the $100,000 DS-0188 figure as an active valuation inquiry, not settled revenue. The JVR-500 2:1 and 3:1 benchmark figures are preserved in public-safe aggregate summaries with their primary-artifact limitations disclosed.
 
+## Series III (Hard Core) JVR evidence — 4 December 2026
+
+### Published artifacts
+
+- [jvr/2026-12-04-series3/s3_harness.mjs](jvr/2026-12-04-series3/s3_harness.mjs) — 36-candidate Node.js 22 harness (`D1_ESCROW_SPLITTER_SETTLEMENT`, `D2_HASH_CHAIN_AUDIT_LOG`, `D3_HIERARCHICAL_QUOTA_BUCKET`: 9 GOLD, 3 BASE, 24 mutants) executed in isolated subprocesses (`SHA-256: 2d38ddae4b3618c2a0e76dee7d0760eb6fc5a9615d91f3f14c1b41d2c0d1096b`).
+- [jvr/2026-12-04-series3/S3_BENCHMARK_RECEIPT.json](jvr/2026-12-04-series3/S3_BENCHMARK_RECEIPT.json) — sealed benchmark receipt (`receiptSha256: b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e`).
+- [jvr/2026-12-04-series3/verify.mjs](jvr/2026-12-04-series3/verify.mjs) — one-command digest + isolated subprocess reproduction verifier.
+- [jvr/2026-12-04-series3/RESULTS.md](jvr/2026-12-04-series3/RESULTS.md) — recorded scores, fail-closed gate explanation, and scope limits.
+- [docs/index.html](docs/index.html) — static zero-dependency CARBON° Public Evidence Exhibition (`?hash=` / `?claim=` inspector) pointing directly to this archive's immutable files.
+
+Run from the repository root:
+
+    node jvr/2026-12-04-series3/verify.mjs
+
+Expected result: all 4 worker digests and `receiptSha256` (`b23cac64...`) verified, live isolated subprocess scores match `S3_BENCHMARK_RECEIPT.json` (`4/4` workers reproduced, `SERIES3_JVR_VERIFICATION: PASS`).
+
 ## JVR blind-suite evidence — 25 November 2026
 
 ### Published artifacts

@@ -41,6 +41,9 @@ jobs:
       - name: Run each BASE/reference case in fresh Node subprocesses
         run: node scripts/build-public-evidence.mjs
 
+      - name: Verify Series III (36-candidate) JVR harness and sealed receipt
+        run: node jvr/2026-12-04-series3/verify.mjs
+
       - name: Generate signed GitHub artifact provenance for the receipt
         uses: actions/attest@v4
         with:
