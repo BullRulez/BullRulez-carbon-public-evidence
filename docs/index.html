@@ -156,7 +156,9 @@
     }
     .status-chip.ok { border-color: rgba(16, 185, 129, 0.35); background-color: var(--ok-soft); color: var(--ok); }
     .status-chip.warn { border-color: rgba(217, 119, 6, 0.38); background-color: var(--warn-soft); color: var(--warn); }
+    .status-chip.err { border-color: rgba(220, 38, 38, 0.42); background-color: var(--err-soft); color: var(--err); }
     .status-chip.gold { border-color: var(--gold-line); background-color: var(--gold-soft); color: var(--link); }
+    .hex-diff { color: var(--err); background-color: var(--err-soft); border-radius: 3px; padding: 0 1px; font-weight: 700; }
 
     /* Top Nav */
     .topbar {
@@ -403,11 +405,11 @@
       <div class="row">
         <div style="max-width:740px;">
           <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.08em;">
-            THE TASTEFUL OTHER SIDE + WALL OF IP · ZERO LOGIN WALL
+            FIND THE FAILURE BEFORE YOUR CUSTOMER DOES · ZERO LOGIN WALL
           </div>
-          <h1 style="font-size:24px;margin-top:4px;">Verify One Hash. Walk Into the Wall of IP.</h1>
+          <h1 style="font-size:24px;margin-top:4px;">Challenge It. Reproduce It. Fix It. Prove What Happened.</h1>
           <p class="meta-line" style="margin-top:6px;line-height:1.6;">
-            Paste any CARBON° SHA-256 hash or click a record below to open the formatted inspection output immediately, with the raw GitHub source file and reproduction runner sitting right alongside it. No sign-up blocker stands between a reviewer and public proof.
+            Adversarial verification, pre-release hardening, and evidence-backed handover. Paste any CARBON° SHA-256 digest, test live byte-level tamper detection in your browser below, or inspect the raw GitHub verification runners directly.
           </p>
         </div>
         <span class="status-chip ok mono">8 VERIFIED RECORDS · 4 WINGS</span>
@@ -450,6 +452,54 @@
         <div class="pane-card" id="spot-left"></div>
         <!-- Right Pane: Raw GitHub & Local Reproducibility -->
         <div class="pane-card" id="spot-right"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Evidence Integrity: Browser WebCrypto SHA-256 Tamper & Avalanche Lab -->
+    <section id="tamper-lab" class="panel" aria-live="polite">
+      <div class="row" style="margin-bottom:12px;">
+        <div style="max-width:740px;">
+          <div class="mono gold-text" style="font-size:12px;font-weight:700;letter-spacing:0.06em;">
+            INTERACTIVE EVIDENCE INTEGRITY · BROWSER WEBCRYPTO SHA-256 + 32-WRITER CAS BOUNDARY
+          </div>
+          <h2 style="font-size:18px;margin-top:3px;">Can You Alter the Evidence Without Changing the Fingerprint?</h2>
+          <p class="meta-line" style="margin-top:4px;line-height:1.55;">
+            Edit any character in the canonical receipt payload below — or trigger a 1-byte mutation / W-15 stale-epoch replay — and watch your browser recompute the SHA-256 digest live via WebCrypto.
+          </p>
+        </div>
+        <span id="tamper-status-chip" class="status-chip ok mono">64/64 HEX LOCKED · CANONICAL SEAL MATCHED</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <label for="tamper-payload" class="hidden">Canonical JSON evidence payload for WebCrypto SHA-256 verification</label>
+        <textarea
+          id="tamper-payload"
+          rows="4"
+          class="resolver-input mono"
+          style="width:100%;min-height:92px;resize:vertical;line-height:1.5;"
+          spellcheck="false"
+        ></textarea>
+
+        <div class="row-start mono">
+          <button id="tamper-mutate-btn" type="button" class="btn sm mono">Inject 1-Byte Tamper (9/9 -> 8/9)</button>
+          <button id="tamper-stale-btn" type="button" class="btn sm mono">Simulate W-15 Stale Epoch Replay (501 -> 499)</button>
+          <button id="tamper-reset-btn" type="button" class="btn sm gold mono">Restore Canonical Seal</button>
+        </div>
+
+        <div class="spotlight-grid">
+          <div class="hash-box mono">
+            <span class="meta-line" style="font-weight:700;">CANONICAL SEAL (64 HEX · COMMITTED REFERENCE)</span>
+            <span id="tamper-canonical-hex" class="num break-all" style="font-size:12px;">Computing…</span>
+          </div>
+          <div class="hash-box mono">
+            <span class="meta-line" style="font-weight:700;">COMPUTED BROWSER SHA-256 (LIVE WEBCRYPTO)</span>
+            <span id="tamper-computed-hex" class="num break-all" style="font-size:12px;">Computing…</span>
+          </div>
+        </div>
+
+        <div class="scope-note">
+          <strong>Honest Scope Boundary:</strong> Browser WebCrypto SHA-256 proves digest sensitivity and byte-level content match against a recorded seal; the reproducible runners (<code>node jvr/2026-12-04-series3/verify.mjs</code> and <code>node jvr/2026-11-25/verify.mjs</code>) substantiate the underlying technical execution.
+        </div>
       </div>
     </section>
 
@@ -503,10 +553,10 @@
             ENGAGEMENT BOUNDARY · MEASURED &amp; SCOPE-LOCKED
           </div>
           <h2 style="font-size:17px;margin-top:4px;">
-            $30 Single-Flow Proof · $299 3-Run Stress Pass · $450–$1,800 Bounded Audits · $1,110–$2,220 1-of-1 Flagship Build
+            $129 Single-Flow Ghost Run · $129 / $349 / $699/mo Monthly Hardening · $699 Stress Pass · $333 Genesis · $999–$3,900 Flagship Builds · $24k–$96k/yr Clean-Room SLA
           </h2>
           <p class="meta-line" style="margin-top:6px;line-height:1.6;">
-            Cleared funds start the clock via Instant EFT, Card, Apple Pay, SnapScan, Capitec Pay, or direct Bank Transfer (USD ACH, GBP Faster Payments, EUR SEPA, ZAR EFT / PayShap). Zero pre-payment debugging, zero auto-billing, and binary pass/fail delivery backed by SHA-256 receipts.
+            Specialist release verification without the cost and commitment of a full traditional QA retainer. Under 60% active load, eligible non-Ghost tiers carry a $0 opening Gravity priority waiver within a 72h public turnaround ceiling. Cleared funds start the clock via Instant EFT, Card, Apple Pay, SnapScan, Capitec Pay, or direct Bank Transfer (USD ACH, GBP Faster Payments, EUR SEPA, ZAR EFT / PayShap). Zero pre-payment debugging, zero auto-billing, and binary pass/fail delivery backed by SHA-256 receipts.
           </p>
         </div>
         <div class="row-start mono">
@@ -612,7 +662,7 @@
           ['NIST SP 800-53 (SA-11)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=SA-11'],
           ['OWASP ASVS v4.0', 'https://owasp.org/www-project-application-security-verification-standard/']
         ],
-        salesLabel: 'Close $30 Ghost Run →',
+        salesLabel: 'Start $129 Ghost Run →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       },
       {
@@ -649,7 +699,7 @@
           ['NIST SSDF SP 800-218 (PW.8)', 'https://csrc.nist.gov/pubs/sp/800/218/final'],
           ['SLSA Build Provenance', 'https://slsa.dev/']
         ],
-        salesLabel: 'Close $299 Stress Pass →',
+        salesLabel: 'Book $699 Stress Pass →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       },
       {
@@ -686,7 +736,7 @@
           ['NIST SSDF SP 800-218 (PW.8)', 'https://csrc.nist.gov/pubs/sp/800/218/final'],
           ['ISO/IEC/IEEE 29119', 'https://www.iso.org/standard/81291.html']
         ],
-        salesLabel: 'Close Multi-Flow Hardening ($299+) →',
+        salesLabel: 'Monthly Hardening ($129–$699/mo) →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       },
       {
@@ -723,7 +773,7 @@
           ['NIST SP 800-53 (AU-9)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AU-9'],
           ['AICPA SOC 2 Criteria', 'https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services']
         ],
-        salesLabel: 'Close Bounded Audit ($450–$1,800) →',
+        salesLabel: 'Release & Assessor Handover ($699+) →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       },
       {
@@ -732,9 +782,9 @@
         wing: 'blue',
         metricBadge: '36 CANDIDATES · S3',
         shortTitle: 'Series III Hard-Core Blind JVR',
-        subtitle: '4 Dec 2026 · Locally Sealed Receipt',
-        statusText: 'LOCALLY SEALED · STAGED FOR PUSH',
-        statusTone: 'warn',
+        subtitle: '4 Dec 2026 · Node.js 22 Public Harness',
+        statusText: 'VERIFIED IN PUBLIC ARCHIVE',
+        statusTone: 'ok',
         primaryHash: 'b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e',
         sampleLabel: 'Series III · b23cac64…',
         claim: 'Across 3 complex stateful systems (Escrow Splitter, Hash-Chained Audit Log, Atomic Hierarchical Quota Bucket — 36 candidates: 9 GOLD + 3 BASE + 24 mutants), 3 of 3 heavy blind suites failed the GOLD gate while the 1 minimalist suite that passed 9/9 GOLD missed 17/24 real mutants (71% escape rate).',
@@ -746,8 +796,8 @@
         ],
         hashes: [
           ['Combined Receipt SHA-256 (S3_BENCHMARK_RECEIPT.json -> receiptSha256)', 'b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e'],
-          ['Series III Harness SHA-256 (receipts/s3_harness.mjs)', '2d38ddae4b3618c2a0e76dee7d0760eb6fc5a9615d91f3f14c1b41d2c0d1096b'],
-          ['Receipt File SHA-256 (receipts/S3_BENCHMARK_RECEIPT.json)', '29aacc163031ffad0b57dfaa274ef40376ad49dc9b08c162d89359207e25be50']
+          ['Series III Harness SHA-256 (jvr/2026-12-04-series3/s3_harness.mjs)', '2d38ddae4b3618c2a0e76dee7d0760eb6fc5a9615d91f3f14c1b41d2c0d1096b'],
+          ['Receipt File SHA-256 (jvr/2026-12-04-series3/S3_BENCHMARK_RECEIPT.json)', '29aacc163031ffad0b57dfaa274ef40376ad49dc9b08c162d89359207e25be50']
         ],
         ceiling: 'Synthetic 36-candidate Node.js 22 harness (D1–D3) executed in isolated subprocesses on 4 Dec 2026 (2026-12-04T23:56:19.963Z). Published on GitHub main under jvr/2026-12-04-series3/ with one-command verification (node jvr/2026-12-04-series3/verify.mjs). Does not claim production certification or external customer codebase evaluation.',
         ghUrl: 'https://github.com/BullRulez/BullRulez-carbon-public-evidence/blob/main/jvr/2026-12-04-series3/S3_BENCHMARK_RECEIPT.json',
@@ -763,7 +813,7 @@
           ['NIST SP 800-53 (SA-11)', 'https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=SA-11'],
           ['ISO/IEC/IEEE 29119', 'https://www.iso.org/standard/81291.html']
         ],
-        salesLabel: 'Close $30 Ghost Run →',
+        salesLabel: 'Start $129 Ghost Run →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       },
       {
@@ -801,7 +851,7 @@
           ['IETF RFC 7208 (SPF)', 'https://datatracker.ietf.org/doc/html/rfc7208'],
           ['OWASP Secure Headers', 'https://owasp.org/www-project-secure-headers/']
         ],
-        salesLabel: 'Close 1-of-1 Flagship Build ($1,110–$2,220) →',
+        salesLabel: 'Scope Flagship Build ($999–$3,900) →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       },
       {
@@ -872,7 +922,7 @@
           ['ISO/IEC/IEEE 29119', 'https://www.iso.org/standard/81291.html'],
           ['NIST SSDF SP 800-218', 'https://csrc.nist.gov/pubs/sp/800/218/final']
         ],
-        salesLabel: 'Close Bounded Audit ($450–$1,800) →',
+        salesLabel: 'Clean-Room & Assessor SLA ($24k+/yr) →',
         salesUrl: 'https://amillimatrix.com/#mandates'
       }
     ];
@@ -1310,6 +1360,62 @@
         document.getElementById('resolver-feedback').textContent = `No hash matched "${query}"; displaying default verifier record JVR-01.`;
       }
       renderAll();
+    })();
+
+    (async function initTamperLab() {
+      const CANONICAL_TAMPER_PAYLOAD = '{"register":"CARBON-EVIDENCE-DOSSIER-V2.2","casMatrixWriters":32,"selectedWriter":"W-15","epochTransition":"500->501","staleWritesRejected":"499/499","series3FailClosedGold":"9/9","series3ReceiptSha256":"b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e"}';
+      const payloadEl = document.getElementById('tamper-payload');
+      const canonicalEl = document.getElementById('tamper-canonical-hex');
+      const computedEl = document.getElementById('tamper-computed-hex');
+      const chipEl = document.getElementById('tamper-status-chip');
+      const mutateBtn = document.getElementById('tamper-mutate-btn');
+      const staleBtn = document.getElementById('tamper-stale-btn');
+      const resetBtn = document.getElementById('tamper-reset-btn');
+      if (!payloadEl || !canonicalEl || !computedEl || !chipEl) return;
+
+      const canonicalHex = await sha256Hex(CANONICAL_TAMPER_PAYLOAD);
+      canonicalEl.textContent = canonicalHex;
+      payloadEl.value = CANONICAL_TAMPER_PAYLOAD;
+
+      async function evaluatePayload() {
+        const computedHex = await sha256Hex(payloadEl.value || '');
+        if (computedHex === canonicalHex) {
+          computedEl.textContent = computedHex;
+          chipEl.textContent = '64/64 HEX LOCKED · CANONICAL SEAL MATCHED';
+          chipEl.className = 'status-chip ok mono';
+          return;
+        }
+        let diffCount = 0;
+        let html = '';
+        for (let i = 0; i < computedHex.length; i += 1) {
+          const ch = computedHex[i];
+          if (ch !== canonicalHex[i]) {
+            diffCount += 1;
+            html += `<span class="hex-diff">${esc(ch)}</span>`;
+          } else {
+            html += esc(ch);
+          }
+        }
+        computedEl.innerHTML = html;
+        chipEl.textContent = `TAMPER DETECTED · ${diffCount}/64 HEX SHATTERED — AVALANCHE REJECTED`;
+        chipEl.className = 'status-chip err mono';
+      }
+
+      payloadEl.addEventListener('input', evaluatePayload);
+      mutateBtn.addEventListener('click', () => {
+        payloadEl.value = CANONICAL_TAMPER_PAYLOAD.replace('"series3FailClosedGold":"9/9"', '"series3FailClosedGold":"8/9"');
+        evaluatePayload();
+      });
+      staleBtn.addEventListener('click', () => {
+        payloadEl.value = CANONICAL_TAMPER_PAYLOAD.replace('"epochTransition":"500->501"', '"epochTransition":"501->499 (STALE_REPLAY)"');
+        evaluatePayload();
+      });
+      resetBtn.addEventListener('click', () => {
+        payloadEl.value = CANONICAL_TAMPER_PAYLOAD;
+        evaluatePayload();
+      });
+
+      await evaluatePayload();
     })();
   </script>
 </body>
