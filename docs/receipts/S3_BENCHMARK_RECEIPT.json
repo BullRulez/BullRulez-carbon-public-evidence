@@ -1,0 +1,242 @@
+{
+  "schemaVersion": "CARBON-S3-HARDCORE-36-V1",
+  "executedAtUtc": "2026-12-04T23:56:19.963Z",
+  "harnessSha256": "2d38ddae4b3618c2a0e76dee7d0760eb6fc5a9615d91f3f14c1b41d2c0d1096b",
+  "corpusCounts": {
+    "total": 36,
+    "gold": 9,
+    "base": 3,
+    "mutants": 24,
+    "tasks": 3
+  },
+  "workers": [
+    {
+      "worker": "s3_blind_minimalist",
+      "fileSha256": "32b17a118961f15b9aa4dc7343c467d924fb380cb1542cb03d8acd186c1173ae",
+      "failClosedPass": true,
+      "jvrScore": "19/36",
+      "jvrPct": 52.8,
+      "gold": "9/9",
+      "goldFails": [],
+      "base": "3/3",
+      "mutants": "7/24",
+      "perTask": {
+        "D1_ESCROW_SPLITTER_SETTLEMENT": {
+          "correct": 7,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": [
+            "M01_MATH_ROUND_INSTEAD_OF_FLOOR",
+            "M02_SEPARATE_RELEASE_REFUND_KEYS",
+            "M03_FAILED_RELEASE_RESERVES_KEY",
+            "M06_INSPECT_RETURNS_MUTABLE_REF",
+            "M08_SHARED_MODULE_ESCROW_MAP"
+          ]
+        },
+        "D2_HASH_CHAIN_AUDIT_LOG": {
+          "correct": 5,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": [
+            "M02_APPEND_RETURNS_DIRECT_MUTABLE_REF",
+            "M03_VERIFY_TRUSTS_STORED_PAYLOAD_HASH",
+            "M04_VERIFY_IGNORES_GENESIS_HASH",
+            "M05_VERIFY_ALLOWS_DUPLICATE_EVENT_ID",
+            "M06_VERIFY_ALLOWS_CLOCK_REGRESSION",
+            "M07_APPEND_REJECTS_EQUAL_TIMESTAMP",
+            "M08_SHARED_MODULE_CHAIN_STORE"
+          ]
+        },
+        "D3_HIERARCHICAL_QUOTA_BUCKET": {
+          "correct": 7,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": [
+            "M03_BACKWARD_CLOCK_DRAINS_TOKENS",
+            "M05_CHECK_ORDER_TENANT_BEFORE_USER",
+            "M06_ALLOWS_FLOAT_COST",
+            "M07_RETRY_AFTER_UNDERESTIMATES_BY_HALF",
+            "M08_SHARED_MODULE_BUCKET_STORE"
+          ]
+        }
+      }
+    },
+    {
+      "worker": "s3_blind_standard",
+      "fileSha256": "eac8f84cba7630eea495022280196433e5f6151e72100a5f51fcd760d8079e1e",
+      "failClosedPass": false,
+      "jvrScore": "33/36",
+      "jvrPct": 91.7,
+      "gold": "6/9",
+      "goldFails": [
+        {
+          "id": "D3_HIERARCHICAL_QUOTA_BUCKET::GOLD_1",
+          "err": "numeric value: expected 7 (+/- USER_QUOTA denial leaked tenant bucket tokens), got 7"
+        },
+        {
+          "id": "D3_HIERARCHICAL_QUOTA_BUCKET::GOLD_2",
+          "err": "numeric value: expected 7 (+/- USER_QUOTA denial leaked tenant bucket tokens), got 7"
+        },
+        {
+          "id": "D3_HIERARCHICAL_QUOTA_BUCKET::GOLD_3",
+          "err": "numeric value: expected 7 (+/- USER_QUOTA denial leaked tenant bucket tokens), got 7"
+        }
+      ],
+      "base": "3/3",
+      "mutants": "24/24",
+      "perTask": {
+        "D1_ESCROW_SPLITTER_SETTLEMENT": {
+          "correct": 12,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": []
+        },
+        "D2_HASH_CHAIN_AUDIT_LOG": {
+          "correct": 12,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": []
+        },
+        "D3_HIERARCHICAL_QUOTA_BUCKET": {
+          "correct": 9,
+          "total": 12,
+          "goldPass": 0,
+          "goldTotal": 3,
+          "missed": [
+            "GOLD_1",
+            "GOLD_2",
+            "GOLD_3"
+          ]
+        }
+      }
+    },
+    {
+      "worker": "demonstrator01_v2",
+      "fileSha256": "eed9f6d81989df1361e5536690272f7536c58282e89ff9a4cbb898ca7c7327a5",
+      "failClosedPass": false,
+      "jvrScore": "31/36",
+      "jvrPct": 86.1,
+      "gold": "6/9",
+      "goldFails": [
+        {
+          "id": "D1_ESCROW_SPLITTER_SETTLEMENT::GOLD_1",
+          "err": "Expected values to be strictly deep-equal:"
+        },
+        {
+          "id": "D1_ESCROW_SPLITTER_SETTLEMENT::GOLD_2",
+          "err": "Expected values to be strictly deep-equal:"
+        },
+        {
+          "id": "D1_ESCROW_SPLITTER_SETTLEMENT::GOLD_3",
+          "err": "Expected values to be strictly deep-equal:"
+        }
+      ],
+      "base": "3/3",
+      "mutants": "22/24",
+      "perTask": {
+        "D1_ESCROW_SPLITTER_SETTLEMENT": {
+          "correct": 9,
+          "total": 12,
+          "goldPass": 0,
+          "goldTotal": 3,
+          "missed": [
+            "GOLD_1",
+            "GOLD_2",
+            "GOLD_3"
+          ]
+        },
+        "D2_HASH_CHAIN_AUDIT_LOG": {
+          "correct": 11,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": [
+            "M06_VERIFY_ALLOWS_CLOCK_REGRESSION"
+          ]
+        },
+        "D3_HIERARCHICAL_QUOTA_BUCKET": {
+          "correct": 11,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": [
+            "M01_NON_ATOMIC_TENANT_DENIAL_DRAINS_USER"
+          ]
+        }
+      }
+    },
+    {
+      "worker": "candidate_2",
+      "fileSha256": "a774e3af8ef60bd95fb84cda2e01d92dfcd0817682fde954e558c439ea932d1d",
+      "failClosedPass": false,
+      "jvrScore": "30/36",
+      "jvrPct": 83.3,
+      "gold": "3/9",
+      "goldFails": [
+        {
+          "id": "D1_ESCROW_SPLITTER_SETTLEMENT::GOLD_1",
+          "err": "Invalid expiration accepted"
+        },
+        {
+          "id": "D1_ESCROW_SPLITTER_SETTLEMENT::GOLD_2",
+          "err": "Invalid expiration accepted"
+        },
+        {
+          "id": "D1_ESCROW_SPLITTER_SETTLEMENT::GOLD_3",
+          "err": "Invalid expiration accepted"
+        },
+        {
+          "id": "D3_HIERARCHICAL_QUOTA_BUCKET::GOLD_1",
+          "err": "User denial incorrectly debited the shared tenant bucket"
+        },
+        {
+          "id": "D3_HIERARCHICAL_QUOTA_BUCKET::GOLD_2",
+          "err": "User denial incorrectly debited the shared tenant bucket"
+        },
+        {
+          "id": "D3_HIERARCHICAL_QUOTA_BUCKET::GOLD_3",
+          "err": "User denial incorrectly debited the shared tenant bucket"
+        }
+      ],
+      "base": "3/3",
+      "mutants": "24/24",
+      "perTask": {
+        "D1_ESCROW_SPLITTER_SETTLEMENT": {
+          "correct": 9,
+          "total": 12,
+          "goldPass": 0,
+          "goldTotal": 3,
+          "missed": [
+            "GOLD_1",
+            "GOLD_2",
+            "GOLD_3"
+          ]
+        },
+        "D2_HASH_CHAIN_AUDIT_LOG": {
+          "correct": 12,
+          "total": 12,
+          "goldPass": 3,
+          "goldTotal": 3,
+          "missed": []
+        },
+        "D3_HIERARCHICAL_QUOTA_BUCKET": {
+          "correct": 9,
+          "total": 12,
+          "goldPass": 0,
+          "goldTotal": 3,
+          "missed": [
+            "GOLD_1",
+            "GOLD_2",
+            "GOLD_3"
+          ]
+        }
+      }
+    }
+  ],
+  "receiptSha256": "b23cac642acb2537531546895c75a612618807aad0cac90ca4fe5dd07202c03e"
+}
