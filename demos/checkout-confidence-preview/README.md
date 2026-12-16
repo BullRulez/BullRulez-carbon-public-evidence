@@ -21,15 +21,15 @@ Requirements: Node.js 20 or newer. No third-party packages or network access are
 npm test
 ```
 
-Expected summary:
+## How to read the result
 
-```text
-DELIBERATELY-SEEDED: 4/8 passed; 4 failed
-CORRECTED-REFERENCE: 8/8 passed; 0 failed
-VERIFICATION: PASS
-SEEDED_DEFECT_GROUPS: idempotency, signature, tenant-isolation
-CORRECTED_REFERENCE: 8/8
-```
+This demonstration deliberately runs the same eight checks against two fixtures:
+
+- **Negative control:** four deliberately inserted defects are detected (signature, idempotency and tenant-isolation); the other four control cases pass.
+- **Corrected reference:** all eight checks pass, with zero failures.
+- **Overall verifier:** exits successfully and reports `VERIFICATION: PASS`.
+
+The negative-control red results are expected: they show that the checks detect the deliberately weakened fixture. They are not failures of the corrected reference. The unabridged execution output and independent recheck are retained in [VERIFICATION.txt](VERIFICATION.txt) and [VERIFICATION_RECHECK_2026-12-12.md](VERIFICATION_RECHECK_2026-12-12.md).
 
 ## Important scope limits
 
