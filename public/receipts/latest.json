@@ -3,7 +3,7 @@
   "evidenceType": "CARBON_PUBLIC_JVR_VERIFICATION_RECEIPT",
   "source": {
     "repository": "BullRulez/BullRulez-carbon-public-evidence",
-    "commitSha": "f4fff7175c07ae51cc0b41057c88bf21b55e15dd",
+    "commitSha": "5dc4f48880586f4b9354a49c2753c26d0c1bf54c",
     "runtime": "v22.14.0"
   },
   "verifier": {
@@ -56,7 +56,7 @@
   },
   "userWorkerLeaderboard": {
     "path": "public/leaderboard/user-workers-only.json",
-    "sha256": "fd99ef9dc26855e3f5a288a41b4be50f62daf9657977fc2f7030724d93ba55cd",
+    "sha256": "efef08de328ae01ef13cd588f269461f5a61fe13d2cfaa7506b3399e69437d8d",
     "rankingStatus": "UNRANKED_NO_VERIFIED_SUBMISSIONS"
   },
   "limitations": [
@@ -65,5 +65,5 @@
     "Does not prove a production repair, deployment, customer outcome, or revenue.",
     "Does not establish an industry-wide success rate."
   ],
-  "receiptSha256": "878062d769280c5c2782ce701762c9aba1b4cf380cb2770fb3fa3e81731c4be0"
+  "receiptSha256": "d328e061c9ad98e8bcb0820fd7f5dd02a7754d7341e7993a5fa19d941a1a96f3"
 }
